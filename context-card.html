@@ -1,0 +1,1497 @@
+<!doctype html>
+<!-- ContextCard v2.0 · LightForge -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="粘贴 ChatGPT、Claude 或 Gemini 的对话摘要，一键生成 AI 交接卡。无需登录，本地处理。Turn chat summaries into reusable AI handoffs. No sign-up or uploads.">
+<link rel="canonical" href="https://santellanlaroccoae112-sudo.github.io/lightforge-tools/context-card.html">
+<meta property="og:title" content="ContextCard · 换 AI，不失忆 | LightForge">
+<meta property="og:description" content="让旧 AI 打包对话，粘贴就能生成交接卡。把目标、规则、进度和下一步带到新对话。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://santellanlaroccoae112-sudo.github.io/lightforge-tools/context-card.html">
+<meta property="og:site_name" content="LightForge">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ContextCard · Switch AI, keep context.">
+<meta name="twitter:description" content="Turn a chat summary into a reusable handoff for ChatGPT, Claude or Gemini. Paste, review and share. No sign-up. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230c0d0f'/%3E%3Crect x='6' y='6' width='22' height='26' rx='4' transform='rotate(-12 17 19)' fill='none' stroke='%23e8a849' stroke-width='2'/%3E%3Crect x='11' y='7' width='24' height='28' rx='5' fill='%23f6ca81'/%3E%3Cpath fill='%2315171a' d='M23 11Q24 20 32 21Q24 22 23 31Q22 22 14 21Q22 20 23 11'/%3E%3C/svg%3E">
+<title>ContextCard · 换 AI 不失忆 30 秒交接卡 | 光铸 LightForge</title>
+<style>
+:root {
+  --bg:#0c0d0f; --panel:#16171a; --inset:#101113; --line:#2c2d31;
+  --ink:#f5f4f0; --muted:#abaeb5; --dim:#96989f; --gold:#f6ca81;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gap:20px; --pad:24px; --field:74px; --space:17px;
+  color-scheme:dark; -webkit-text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,h1,h2,p,pre {margin:0}
+body {background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea {font:inherit;color:inherit;letter-spacing:inherit}
+button,select {cursor:pointer;-webkit-tap-highlight-color:transparent}
+button {
+  border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;line-height:1.3;transition:background-color .16s,color .16s,border-color .16s,transform .16s;
+}
+button:active:not(:disabled) {transform:translateY(1px)}
+button:disabled {cursor:default;opacity:.46}
+:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+::selection {background:#f5c87d;color:#221808}
+[hidden] {display:none!important}
+svg {display:block;flex:none}
+.icon {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.wrap {width:min(1184px,91%);margin-inline:auto}
+.row,.between {display:flex;align-items:center;gap:10px;min-width:0}
+.between {justify-content:space-between}
+header {border-bottom:1px solid #25262a;background:#0f1012}
+.top {min-height:72px}
+.brand {gap:11px;white-space:nowrap}
+.mark {width:37px;height:39px}
+.wordmark {font:650 25px/1.2 var(--sans);letter-spacing:-1.05px}
+.portal {font-size:13px;color:var(--muted);font-weight:500;text-decoration:none;border-left:1px solid #37383c;padding-left:17px;margin-left:6px}
+.portal:hover,.portal:focus-visible {color:var(--gold)}
+.nav {gap:25px}
+.lang {padding:3px;border:1px solid #303135;border-radius:10px;background:#151619;gap:2px}
+.lang button {font-size:13px;border-radius:7px;min-height:29px;padding:0 12px;color:var(--muted);font-weight:500}
+.lang button[aria-pressed=true] {background:#303033;color:#ffe1a7;box-shadow:0 1px 5px #0004}
+#libraryBtn {min-height:40px;font-weight:500;font-size:14px;color:#e4e4e5;white-space:nowrap}
+#libraryBtn .icon {width:20px;height:20px}
+#libCount {background:#28292c;border-radius:6px;min-width:22px;padding:3px 5px;color:var(--gold);font:600 12px/1.25 var(--sans)}
+.hero {position:relative;isolation:isolate;display:flex;align-items:center;min-height:168px;padding:26px 0}
+h1 {font-size:clamp(38px,3.75vw,50px);letter-spacing:.015em;font-weight:680;line-height:1.22}
+h1 em {font-style:normal;color:var(--gold);background:linear-gradient(108deg,#f8d496,#ffdf9f 48%,#eab25c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p {color:#b3b4bb;font-size:15px;letter-spacing:.025em;margin-top:11px}
+:lang(en) h1 {letter-spacing:-.045em;font-weight:600}
+:lang(en) h1 em {font:italic 1.1em/1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+:lang(en) .hero p {letter-spacing:0}
+.hero-art {position:absolute;right:-3%;top:0;width:59%;height:100%;z-index:-1;pointer-events:none}
+.templates {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:var(--gap)}
+.template {
+  border:1px solid var(--line);background:#151619;border-radius:12px;min-height:56px;gap:10px;
+  font-size:15px;font-weight:500;color:#d4d5d9;
+}
+.template .icon {width:21px;height:21px;color:#b9bac1}
+.template[aria-pressed=true] {
+  border-color:#d6a662;color:var(--gold);background:linear-gradient(112deg,#372a1a,#251f17);
+  box-shadow:inset 0 0 0 1px #ffd8920a,0 2px 16px #d08e2a08;font-weight:600;
+}
+.template[aria-pressed=true] .icon {color:inherit}
+.board {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.panel,dialog {background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:inset 0 1px 0 #ffffff03}
+.panel {min-width:0;padding:var(--pad);display:flex;flex-direction:column}
+.panel-head {min-height:36px;margin-bottom:19px;gap:12px}
+h2 {font-size:19px;line-height:1.4;font-weight:600;letter-spacing:.01em;min-width:0}
+h2 .icon {color:var(--gold);width:21px;height:21px}
+.truncate {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+#editTitle {flex:1}
+#dirty {height:6px;width:6px;flex:none;background:var(--gold);border-radius:50%}
+.score {font-size:13px;gap:7px;color:#b6b6bd;white-space:nowrap;min-height:34px;flex:none}
+.score b {color:var(--gold);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.ring {width:21px;height:21px;fill:none;stroke-width:2.5;stroke:#39393b}
+#arc {stroke:var(--gold);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .25s}
+#tick {stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.handoff {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 0 var(--space);
+  border:1px solid #51422e;border-radius:10px;background:linear-gradient(108deg,#2d261c,#201e1b);color:#ffda98;
+}
+.handoff button {min-height:43px;border-radius:9px;font-size:14px;font-weight:550;padding:4px;gap:7px}
+.handoff button:hover {background:#f6ca810d}
+.handoff .icon {width:17px;height:17px}
+.handoff > .icon {transform:rotate(-90deg);color:#ac8953}
+#sharedBanner {gap:9px;color:#edcf9e;font-size:13px;line-height:1.5;margin-bottom:14px}
+#sharedBanner .icon {width:17px;height:17px}
+.fields {display:grid;grid-template-rows:repeat(4,auto);gap:var(--space);flex:1}
+.field {display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label {font-weight:550;font-size:14px;line-height:21px;display:flex;align-items:center;gap:10px;color:#e9e9eb}
+.index {font:500 13px/1 var(--mono);letter-spacing:.025em;color:var(--gold)}
+textarea,input {
+  border:1px solid #333438;background:var(--inset);border-radius:9px;display:block;
+  width:100%;outline:none;padding:11px 14px;transition:border-color .16s,box-shadow .16s;
+}
+.field textarea {
+  flex:1 0 auto;height:var(--field);min-height:var(--field);resize:vertical;line-height:1.65;
+  font-size:14px;color:#ced0d6;scrollbar-width:thin;scrollbar-color:#505055 transparent;
+}
+@supports (field-sizing:content) {
+  .field textarea {field-sizing:content;height:auto;max-height:200px}
+}
+textarea::placeholder,input::placeholder {color:#8d8f97;opacity:1}
+textarea:focus,input:focus {border-color:#bb9254;box-shadow:0 0 0 3px #eabc6811;outline:none;color:var(--ink)}
+.format {
+  position:relative;justify-content:space-between;gap:12px;flex:none;
+  background:#202125;border:1px solid #393a3e;border-radius:8px;padding:0 11px;min-height:36px;
+  color:#e2e2e6;font-size:13px;line-height:1.4;font-weight:500;
+}
+.format .icon {width:16px;height:16px;color:#c9c9cf}
+.format select {position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.format:focus-within {outline:2px solid var(--gold);outline-offset:2px}
+.paper {
+  display:flex;flex:1;flex-direction:column;background:#0e0f11;border-radius:11px;
+  border:1px solid #303136;min-height:315px;overflow:hidden;
+}
+.scrollbox {position:relative;flex:1;min-height:0}
+.prompt {
+  position:absolute;inset:0;display:flex;flex-direction:column;overflow:auto;color:#d6d6da;white-space:pre-wrap;
+  word-break:normal;overflow-wrap:anywhere;tab-size:2;font:14px/1.65 var(--sans);
+  padding:19px 20px;scrollbar-width:thin;scrollbar-color:#45464a transparent;
+}
+.prompt:focus-visible {outline-offset:-3px;border-radius:9px}
+.prompt .part {flex:none;min-width:0}
+.prompt .heading {color:var(--gold);font-weight:550}
+.prompt .syntax {color:#d6ac6b;font-family:var(--mono);font-size:.96em}
+.prompt .space {flex:1 0 11px;max-height:31px;overflow:hidden;font-size:1px;line-height:1px}
+.empty {text-align:center;color:var(--muted);font-size:14px;display:grid;justify-items:center;align-content:center;gap:13px;padding:20px}
+.empty .icon {width:34px;height:34px;color:var(--dim);stroke-width:1.3}
+#emptyPreview {position:absolute;inset:0}
+.paper-foot {margin:0 18px;padding:7px 0;border-top:1px solid #28292c;min-height:46px}
+.stats {color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;gap:10px}
+.stats .dot {width:3px;height:3px;background:#73747a;border-radius:50%}
+.small-btn {width:34px;height:34px;color:var(--muted);border-radius:7px;flex:none}
+.small-btn .icon {width:17px;height:17px}
+#expand {margin-right:-7px}
+.actions {display:grid;grid-template-columns:1.25fr 1.05fr .95fr 1fr;gap:8px;margin-top:17px}
+.actions .btn {padding-inline:8px;gap:6px}
+.btn {border:1px solid #393a3f;border-radius:10px;min-height:46px;padding:0 12px;color:#e4e4e8;font-size:14px;font-weight:500;background:#202125;white-space:nowrap}
+.btn .icon {width:18px;height:18px}
+.primary {
+  color:#271b0c;background:linear-gradient(112deg,#ffdf9e 0%,#f6c779 65%,#eeb765);
+  font-weight:650;border-color:#ebc582;box-shadow:inset 0 1px 0 #ffffff35,0 2px 8px #0002;
+}
+.primary .icon {stroke-width:2}
+#reminder {margin-top:12px;display:flex;align-items:center;gap:8px;color:var(--gold);font-size:13px;text-align:left;line-height:1.55}
+#reminder .icon {width:16px;height:16px}
+footer {padding:23px 1px calc(25px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
+footer .icon {width:15px;height:15px}
+footer .row {gap:7px}
+.signature {white-space:nowrap}
+.signature strong {font-weight:500;color:#c8b497}
+#storageWarning,.warning {color:#f6ba8f;line-height:1.55;font-size:14px}
+#storageWarning {margin-bottom:14px}
+@media (hover:hover) {
+  .lang button:hover,#libraryBtn:hover,.score:hover,.small-btn:hover {color:var(--gold)}
+  .small-btn:hover {background:#ffffff0c}
+  .btn:not(.primary):enabled:hover,.format:hover,.template[aria-pressed=false]:hover {background-color:#26272a;border-color:#5e5d5c;color:#fff}
+  .primary:enabled:hover {filter:brightness(1.07)}
+  .danger:hover {color:#ffac9a;background:#ff8d7214}
+  .open-card:hover .card-name {color:var(--gold)}
+}
+/* Card library, save sheet and enlarged, selectable preview */
+body:has(dialog[open]) {overflow:hidden}
+dialog {color:inherit;width:min(480px,92vw);max-width:none;max-height:88vh;max-height:88dvh;padding:24px;overflow:auto;box-shadow:0 28px 100px #0008}
+dialog::backdrop {background:#040509bf;backdrop-filter:blur(5px)}
+dialog .panel-head {margin-bottom:16px}
+dialog .close {margin-right:-6px}
+dialog .close .icon {width:22px;height:22px}
+.help {font-size:13px;line-height:1.6;color:var(--muted)}
+.dialog-actions {margin-top:22px;display:flex;justify-content:flex-end;gap:10px}
+.dialog-actions .btn {padding-inline:19px;min-height:42px}
+#saveForm label {font-size:14px;color:#d2d3d8}
+#cardName {margin:8px 0 10px;font-size:16px}
+#pasteSheet {width:min(560px,92vw)}
+#pasteText {resize:vertical;min-height:130px;height:30vh;height:30dvh;max-height:48dvh;margin:14px 0 0;font-size:16px;line-height:1.6}
+#pasteWarning {margin-top:10px}
+#library {width:min(540px,92vw)}
+#cards {margin-top:14px;max-height:48vh;max-height:48dvh;overflow:auto}
+.card {border-top:1px solid var(--line);padding:8px 0;gap:4px}
+.card:last-child {border-bottom:1px solid var(--line)}
+.card .small-btn {width:38px;height:40px}
+.open-card {flex:1;align-items:stretch;flex-direction:column;gap:5px;min-width:0;text-align:start;padding:6px 3px}
+.card-name {font-size:15px;font-weight:550}
+.card-meta {color:var(--muted);font-size:12px}
+.card.current .card-name {color:var(--gold)}
+#library .dialog-actions {display:grid;grid-template-columns:1fr 1fr}
+#library .btn {padding-inline:6px}
+#reader {width:min(780px,94vw)}
+#readerText {resize:none;height:56vh;height:56dvh;font-size:15px;line-height:1.7;font-family:var(--sans);color:#dcdce0;padding:16px}
+#reader .primary {width:100%;margin-top:16px}
+#toast {
+  position:fixed;left:50%;transform:translateX(-50%);z-index:10;bottom:calc(24px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;gap:14px;max-width:90vw;width:max-content;padding:12px 18px;
+  border:1px solid #494744;border-radius:11px;background:#2a2928;color:#fff3de;box-shadow:0 6px 32px #0008;font-size:14px;
+}
+#toast button {font-weight:600;color:var(--gold);min-height:28px;flex:none}
+dialog #toast {position:sticky;bottom:0;margin:12px auto 0;transform:none;max-width:100%}
+#mobileBar {display:none}
+@media (min-width:881px) and (max-height:835px) {
+  :root {--field:67px;--gap:16px;--pad:20px;--space:13px}
+  .top {min-height:63px}
+  .hero {min-height:142px;padding-block:18px}
+  h1 {font-size:42px}
+  .hero p {margin-top:8px}
+  .template {min-height:50px}
+  .panel-head {margin-bottom:14px}
+  .field {gap:6px}
+  .field textarea {padding-block:9px}
+  .prompt {padding-block:14px;line-height:1.49}
+  .prompt .space {flex-basis:9px;max-height:26px}
+  .actions {margin-top:14px}
+  .paper-foot {padding-block:4px;min-height:42px}
+  footer {padding-block:18px}
+}
+@media (max-width:1200px) {
+  .actions {gap:7px}
+  .actions .btn {padding:0 6px;font-size:13px;gap:6px}
+}
+@media (max-width:1100px) {
+  :root {--gap:15px;--pad:19px}
+  .wrap {width:94%}
+  .hero {min-height:146px}
+  .hero-art {width:55%}
+  .hero p {max-width:47vw;font-size:14px}
+  .prompt {padding:15px}
+  .format {gap:6px;padding:0 9px}
+  .templates {gap:9px}
+  .field textarea {padding:9px 12px}
+}
+@media (max-width:880px) {
+  :root {--pad:21px;--space:16px;--field:76px}
+  .top {min-height:64px}
+  .wrap {width:min(92%,700px)}
+  .board {grid-template-columns:100%}
+  .brand {display:grid;grid-template-columns:auto auto;row-gap:0}
+  .mark {grid-row:span 2}
+  .portal {border:0;margin:0;padding:0;font-size:12px;line-height:1.6}
+  .hero-art {width:51%;right:-4%}
+  .hero {min-height:148px}
+  .hero p {max-width:52%;margin-top:8px}
+  .template {gap:7px;font-size:14px}
+  .paper {min-height:0}
+  .scrollbox {flex:auto;min-height:235px}
+  .prompt {position:relative;max-height:60vh;max-height:60dvh;padding:18px}
+  .actions .btn {font-size:14px;gap:8px}
+  .field textarea {font-size:16px;line-height:1.5}
+  .prompt .space {flex:0 0 15px}
+  footer {flex-wrap:wrap}
+  #mobileBar:not([hidden]) {
+    position:fixed;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;left:0;right:0;
+    bottom:0;background:#101114f5;padding:11px 4% calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+  }
+  #mobileBar .btn {flex:1;max-width:280px}
+  body:has(.field textarea:focus) #mobileBar:not([hidden]) {display:none}
+  #preview {scroll-margin-top:12px}
+  #toast {bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media (max-width:650px) {
+  :root {--pad:16px;--gap:14px;--field:94px}
+  @supports (field-sizing:content) {
+    :root {--field:72px}
+  }
+  .top {min-height:60px}
+  .brand {column-gap:7px}
+  .mark {width:29px;height:33px}
+  .wordmark {font-size:20px;letter-spacing:-.85px}
+  .nav {gap:14px}
+  .lang {padding:2px;border-radius:9px}
+  .lang button {padding:0 9px;font-size:12px;min-height:30px}
+  #libraryBtn {width:34px;position:relative}
+  #libraryBtn .icon {width:22px;height:22px}
+  #libLabel {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #libCount {position:absolute;top:3px;right:2px;width:7px;height:7px;overflow:hidden;min-width:0;border-radius:50%;background:var(--gold);font-size:0;padding:0}
+  .hero {min-height:136px;padding:20px 0}
+  .hero-art {width:48%;right:-4%}
+  .hero p {max-width:58%;font-size:13px;line-height:1.65;letter-spacing:0}
+  h1 {font-size:clamp(26px,7.4vw,36px);letter-spacing:0}
+  :lang(en) h1 {max-width:61%;font-size:clamp(26px,7.3vw,36px);line-height:1.1}
+  :lang(en) h1 em {display:block;line-height:1.14}
+  :lang(en) .hero p {max-width:65%}
+  .templates {gap:6px}
+  .template {font-size:12px;flex-direction:column;gap:6px;min-height:65px;border-radius:10px}
+  .template .icon {width:20px;height:20px}
+  .panel {border-radius:14px}
+  .panel-head {margin-bottom:13px;gap:8px}
+  h2 {font-size:17px;gap:7px!important}
+  h2 .icon {width:19px;height:19px}
+  .score {font-size:12px;gap:5px}
+  .score b {font-size:14px}
+  .ring {width:18px;height:18px}
+  .handoff button {font-size:13px;gap:5px}
+  :lang(en) .handoff button {font-size:12px}
+  .field {gap:6px}
+  .field textarea {padding:10px 11px;font-size:16px}
+  .format {font-size:12px;padding-inline:8px}
+  .actions {grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+  .prompt {padding:14px;max-height:65vh;max-height:65dvh}
+  .paper-foot {margin:0 14px}
+  footer {flex-direction:column;gap:8px!important;padding:21px 0 calc(24px + env(safe-area-inset-bottom));font-size:12px}
+  dialog {padding:17px}
+  #readerText {font-size:16px}
+  .dialog-actions .btn {font-size:13px}
+  .card .small-btn {width:34px}
+}
+@media (max-width:385px) {
+  :root {--pad:13px}
+  .nav {gap:7px}
+  .lang button {padding:0 6px}
+  .brand {column-gap:4px}
+  .wordmark {font-size:18px}
+  .portal {font-size:11px}
+  .hero p {font-size:12px}
+  .template {font-size:11px}
+  .templates {gap:4px}
+  .panel h2 {font-size:16px}
+  .panel h2 .icon {display:none}
+  .score {gap:4px}
+  .handoff button {font-size:12px;gap:4px}
+  :lang(en) .handoff button .icon {display:none}
+  .actions .btn {font-size:13px;gap:6px}
+  .format {max-width:60%}
+  #formatText {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mobileBar .btn {font-size:13px;padding:0 7px}
+}
+@media (min-width:881px) and (max-width:1040px) {
+  .actions .btn:not(.primary) .icon {display:none}
+}
+@media (prefers-reduced-motion:reduce) {* {transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active) {
+  h1 em {-webkit-text-fill-color:currentColor}
+  [aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sr" aria-hidden="true">
+  <defs>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 8v12M15 4l5 16"/></symbol>
+    <symbol id="i-content" viewBox="0 0 24 24"><path d="M4 11h17v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 11 2.9 6.7a1.6 1.6 0 0 1 1.2-2L18 1.6a1.6 1.6 0 0 1 1.9 1.2l.6 2.9L3.6 9.5M7.5 4l3.4 3.7m2.5-5 3.4 3.7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14.5 3 9.5 21"/></symbol>
+    <symbol id="i-strategy" viewBox="0 0 24 24"><path d="M12 5.5a3.3 3.3 0 0 0-6.6-.1A4 4 0 0 0 3.5 12 4 4 0 0 0 6 18.6a3.1 3.1 0 0 0 6-.9zM12 5.5a3.3 3.3 0 0 1 6.6-.1 4 4 0 0 1 1.9 6.6 4 4 0 0 1-2.5 6.6 3.1 3.1 0 0 1-6-.9zM5.4 5.4q.2 2.3 2 2.7M18.6 5.4q-.2 2.3-2 2.7M6 18.6q-.5-2.2 1.8-3.3M18 18.6q.5-2.2-1.8-3.3M12 9q-.8 3-3.5 3m3.5-3q.8 3 3.5 3"/></symbol>
+    <symbol id="i-global" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-blank" viewBox="0 0 24 24"><path d="M10 4q1.1 8.4 8 9-7.2.9-8 9-1-8.1-8-9 7-.7 8-9ZM19 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M16 5l3 3M9 15l.8-3.8L18 3a2.1 2.1 0 0 1 3 3l-8.2 8.2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 1L6 13a4.25 4.25 0 0 0 6 6l3-3m0-2 3-3a4.25 4.25 0 1 0-6-6L9 8"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-16 0 1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-11 0V4q0-1.5 1.5-1.5h5Q16 2.5 16 4v2m-6 4v7m4-7v7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap top between">
+    <div class="brand row">
+      <svg class="mark" viewBox="0 0 40 42" aria-hidden="true">
+        <defs><linearGradient id="brandGold" x2=".95" y2="1"><stop stop-color="#ffebbc"/><stop offset="1" stop-color="#e8a849"/></linearGradient></defs>
+        <rect x="4" y="5" width="24" height="30" rx="5" transform="rotate(-13 16 20)" fill="none" stroke="#eab768" stroke-width="2.1"/>
+        <rect x="10" y="7" width="27" height="32" rx="5.5" fill="url(#brandGold)" stroke="#0f1012" stroke-width="2"/>
+        <path fill="#221c14" d="M23.5 12.5Q24.7 21.7 33 23Q24.7 24 23.5 33Q22.3 24 14 23Q22 21.7 23.5 12.5Z"/>
+      </svg>
+      <span class="wordmark">ContextCard</span>
+      <a class="portal" href="./index.html" data-t="portal">← LightForge 工具站</a>
+    </div>
+    <div class="nav row">
+      <div class="lang row" role="group" aria-label="语言 / Language">
+        <button id="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button id="en" lang="en" aria-pressed="false">English</button>
+      </div>
+      <button id="libraryBtn" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-library"/></svg>
+        <span id="libLabel" data-t="library">卡片库</span><span id="libCount" hidden></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div>
+      <h1 id="headline"><span data-t="lead">换 AI，</span><em data-t="accent">不失忆</em></h1>
+      <p data-t="sub">30 秒生成交接卡，把目标、规则和进度带到下一段对话。</p>
+    </div>
+    <!-- Die-cut card edges, engraved surface and filament paths are all local vectors. -->
+    <svg id="art" class="hero-art" viewBox="0 0 700 176" aria-hidden="true">
+      <defs>
+        <radialGradient id="aura"><stop stop-color="#f5a737" stop-opacity=".23"/><stop offset="1" stop-color="#d5932e" stop-opacity="0"/></radialGradient>
+        <linearGradient id="thread">
+          <stop stop-color="#b47a31" stop-opacity="0"/><stop offset=".26" stop-color="#dea04e" stop-opacity=".62"/>
+          <stop offset=".52" stop-color="#ffdb8f"/><stop offset=".72" stop-color="#ffcb74"/>
+          <stop offset=".92" stop-color="#e5a551" stop-opacity=".46"/><stop offset="1" stop-color="#bb803b" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="rim" x1="0" y1=".1" x2=".95" y2=".4">
+          <stop stop-color="#966535"/><stop offset=".17" stop-color="#ffd28a"/><stop offset=".35" stop-color="#966934"/>
+          <stop offset=".53" stop-color="#ffd686"/><stop offset=".72" stop-color="#ffefb6"/><stop offset="1" stop-color="#bb7629"/>
+        </linearGradient>
+        <linearGradient id="metal" x2=".93" y2=".63">
+          <stop stop-color="#262321"/><stop offset=".22" stop-color="#34302c"/><stop offset=".5" stop-color="#151519"/>
+          <stop offset=".73" stop-color="#1e1c1b"/><stop offset="1" stop-color="#473522"/>
+        </linearGradient>
+        <linearGradient id="edge">
+          <stop stop-color="#d49540"/><stop offset=".03" stop-color="#6e411d"/><stop offset=".33" stop-color="#211d18"/>
+          <stop offset=".42" stop-color="#ab7333"/><stop offset=".47" stop-color="#4f341c"/><stop offset=".56" stop-color="#201b17"/>
+          <stop offset=".93" stop-color="#855621"/><stop offset="1" stop-color="#ffca77"/>
+        </linearGradient>
+        <linearGradient id="foil" x1=".1" y1="0" x2=".65" y2="1">
+          <stop stop-color="#ffedb8"/><stop offset=".35" stop-color="#e7a84a"/><stop offset=".6" stop-color="#ffda89"/><stop offset="1" stop-color="#f7b64b"/>
+        </linearGradient>
+        <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(65)">
+          <path d="M0 0v4" stroke="#fed789" stroke-width=".55" opacity=".26"/>
+        </pattern>
+        <path id="face" d="M-98-6 2-46Q14-51 26-46L98-14Q111-8 97-2L-4 41Q-16 46-29 40L-99 7Q-113 0-98-6Z"/>
+        <g id="plate">
+          <use href="#face" transform="translate(0 7)" fill="#0e0d0c" stroke="url(#rim)" stroke-width=".9"/>
+          <path d="M-105-1v8q0 3 6 6l70 33q13 6 25 1L97 4q7-3 7-6v-7L-17 25Z" fill="url(#edge)"/>
+          <use href="#face" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.3"/>
+          <use href="#face" fill="url(#etch)" opacity=".5"/>
+        </g>
+        <path id="spark" d="M0-22C2-7 10-3 31 0 10 2 2 7 0 22-2 7-10 2-31 0-10-3-2-7 0-22Z"/>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.2"/></filter>
+      </defs>
+      <ellipse cx="420" cy="92" rx="275" ry="84" fill="url(#aura)"/>
+      <g id="filaments" fill="none" stroke="url(#thread)"></g>
+      <g id="dust" fill="#ffd083"></g>
+      <g transform="translate(420 64)">
+        <use href="#plate" transform="translate(0 43)" opacity=".88"/>
+        <use href="#face" transform="translate(0 36)" fill="none" stroke="#ff9b15" stroke-width="4" filter="url(#glow)"/>
+        <use href="#face" transform="translate(0 36)" fill="#ea951f" stroke="#ffda8e"/>
+        <use href="#plate" transform="translate(0 22)"/>
+        <use href="#face" transform="translate(0 14)" fill="#ffa628" stroke="#ff9b15" stroke-width="5" filter="url(#glow)"/>
+        <use href="#face" transform="translate(0 14)" fill="#faa738" stroke="#ffe49c" stroke-width="1.5"/>
+        <use href="#plate"/>
+        <use href="#face" transform="scale(.915 .88)" stroke="url(#rim)" stroke-opacity=".48" fill="none" stroke-width=".65"/>
+        <g transform="translate(-3 -2) skewX(-23)">
+          <use href="#spark" fill="#ed9022" opacity=".56" filter="url(#glow)"/>
+          <use href="#spark" fill="url(#foil)"/>
+          <use href="#spark" transform="translate(21 -13) scale(.32)" fill="#ffe4a1"/>
+          <use href="#spark" transform="translate(-21 13) scale(.21)" fill="#f7bc62"/>
+        </g>
+      </g>
+    </svg>
+  </section>
+  <div class="templates" id="templates" role="group"></div>
+  <noscript>请启用 JavaScript 使用交接卡。 Please enable JavaScript to use ContextCard.</noscript>
+  <p id="storageWarning" role="status" hidden></p>
+  <p class="row" id="sharedBanner" role="status" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span data-t="shared"></span>
+  </p>
+  <div class="board">
+    <section class="panel" aria-labelledby="editTitle">
+      <div class="panel-head between">
+        <h2 id="editTitle" class="row">
+          <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>
+          <span id="editLabel" class="truncate">编辑交接卡</span>
+          <span id="dirty" hidden></span>
+        </h2>
+        <button id="score" class="score">
+          <svg class="ring" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <circle id="arc" cx="12" cy="12" r="10" pathLength="100"/>
+            <path id="tick" d="m7.8 12 3 3 5.5-6"/>
+          </svg>
+          <span data-t="score">防失忆完整度</span><b id="percent">100%</b>
+        </button>
+      </div>
+      <div class="handoff">
+        <button id="pack">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span data-t="pack">让旧 AI 自动打包</span>
+        </button>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <button id="paste" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-t="paste">粘贴自动填入</span>
+        </button>
+      </div>
+      <div id="fields" class="fields"></div>
+    </section>
+    <section class="panel" id="preview" aria-labelledby="previewTitle">
+      <div class="panel-head between">
+        <h2 class="row" id="previewTitle">
+          <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+          <span data-t="preview">实时预览</span>
+        </h2>
+        <label class="format row">
+          <span id="formatText" aria-hidden="true"></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <select id="format">
+            <option value="markdown">通用 Markdown</option>
+            <option value="engineering">Codex / Claude Code</option>
+            <option value="dialogue">ChatGPT / Gemini</option>
+            <option value="xml">XML</option>
+          </select>
+        </label>
+      </div>
+      <div class="paper">
+        <div class="scrollbox">
+          <pre id="prompt" class="prompt" tabindex="0"></pre>
+          <div class="empty" id="emptyPreview" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+            <span data-t="emptyPreview"></span>
+          </div>
+        </div>
+        <div class="paper-foot between">
+          <div class="stats row">
+            <span id="chars"></span><span class="dot"></span><span id="tokens"></span>
+          </div>
+          <button id="expand" class="small-btn" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+        </div>
+      </div>
+      <button id="reminder" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span id="missing"></span>
+      </button>
+      <div class="actions">
+        <button class="copy btn primary"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copy">复制提示词</span></button>
+        <button id="share" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span data-t="share">分享链接</span></button>
+        <button id="download" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-t="download">下载 .md</span></button>
+        <button id="save" class="btn" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-t="save">保存卡片</span></button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wrap between">
+  <span class="row"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="privacy">仅在本地运行，内容不会上传</span></span>
+  <span class="signature">Crafted by <strong>光铸 LightForge</strong> · Built with AI</span>
+</footer>
+<div id="mobileBar" hidden>
+  <button class="btn" id="jump"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-t="preview"></span></button>
+  <button class="btn primary copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copy"></span></button>
+</div>
+
+<dialog id="pasteSheet" aria-labelledby="pasteTitle" aria-describedby="pasteHelp">
+  <div class="panel-head between">
+    <h2 class="row" id="pasteTitle"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-t="paste"></span></h2>
+    <button class="small-btn close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p class="help" id="pasteHelp"></p>
+  <textarea id="pasteText" dir="auto" autocomplete="off" spellcheck="false" aria-labelledby="pasteTitle" autofocus></textarea>
+  <p id="pasteWarning" class="warning" role="alert" hidden></p>
+  <div class="dialog-actions">
+    <button id="cancelPaste" class="btn" data-t="cancel"></button>
+    <button id="parse" class="btn primary" data-t="parse"></button>
+  </div>
+</dialog>
+<dialog id="saveSheet" aria-labelledby="saveTitle">
+  <form id="saveForm">
+    <div class="panel-head between">
+      <h2 id="saveTitle" data-t="save"></h2>
+      <button type="button" class="small-btn close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <label for="cardName" data-t="name"></label>
+    <input type="text" id="cardName" required maxlength="100" autocomplete="off">
+    <p class="help" id="saveNote"></p>
+    <div class="dialog-actions">
+      <button type="button" id="saveAs" class="btn" data-t="saveAs"></button>
+      <button type="submit" id="saveConfirm" class="btn primary" data-t="confirm"></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="library" aria-labelledby="libTitle">
+  <div class="panel-head between">
+    <h2 class="row" id="libTitle"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg><span data-t="library"></span></h2>
+    <button class="small-btn close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p class="help" id="libNote"></p>
+  <div id="cards"></div>
+  <div class="dialog-actions">
+    <input type="file" id="backup" accept=".json,application/json" hidden>
+    <button id="import" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span data-t="import"></span></button>
+    <button id="export" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-t="export"></span></button>
+  </div>
+</dialog>
+<dialog id="reader" aria-labelledby="readerTitle">
+  <div class="panel-head between">
+    <h2 id="readerTitle" data-t="preview"></h2>
+    <button class="small-btn close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <textarea id="readerText" readonly aria-labelledby="readerTitle"></textarea>
+  <p class="help" id="manual" data-t="manual" hidden></p>
+  <button id="readerCopy" class="btn primary"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copy"></span></button>
+</dialog>
+<div id="toast" role="status" hidden><span id="notice"></span><button id="undo" data-t="undo" hidden></button></div>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const svgNS = 'http://www.w3.org/2000/svg';
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+  function svg(tag, attrs) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+    return node;
+  }
+  function icon(name) {
+    const node = svg('svg', {class:'icon', 'aria-hidden':'true'});
+    node.append(svg('use', {href:'#i-' + name}));
+    return node;
+  }
+  function illustrate() {
+    const compact = window.matchMedia?.('(max-width:650px)');
+    function fit() {
+      $('art').setAttribute('viewBox', compact?.matches ? '245 0 350 176' : '0 0 700 176');
+      $('art').style.maskImage = compact?.matches ? 'linear-gradient(90deg,transparent,#000 20% 80%,transparent)' : '';
+    }
+    fit();
+    compact?.addEventListener?.('change', fit);
+    let seed = 144;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 44; i++) {
+      const t = i / 43;
+      const d = 'M0 ' + (112 - 64*t) + ' C165 ' + (33 + 160*t) + ' 227 ' + (134 - 113*t) +
+        ' 407 ' + (104 - 37*t) + ' S563 ' + (8 + 131*t) + ' 700 ' + (92 - 63*t);
+      $('filaments').append(svg('path', {d, 'stroke-width':i%11 ? .52 : 1, opacity:i%11 ? random()*.49+.09 : .84}));
+    }
+    for (let i = 0; i < 240; i++) {
+      const x = 420 + (random()-.5)*550;
+      const y = 88 + (random()+random()-1)*83;
+      $('dust').append(svg('circle', {cx:x,cy:y,r:random()**4*1.18+.24,opacity:random()*.75}));
+    }
+  }
+  illustrate();
+
+  const keys = ['content', 'code', 'strategy', 'global', 'blank'];
+  const formats = ['markdown', 'engineering', 'dialogue', 'xml'];
+  const copy = {
+    zh: {
+      title:'ContextCard · 换 AI 不失忆 30 秒交接卡 | 光铸 LightForge',
+      portal:'← LightForge 工具站', pack:'让旧 AI 自动打包', paste:'粘贴自动填入', parse:'智能解析填入', cancel:'取消',
+      packPrompt:`请把我们这段对话整理成一张交接卡，让新 AI 能从当前进度继续。用简体中文，保留必要的原文、文件名、数字和专有名词。以我最后确认的要求为准，不要编造信息，省略密码、密钥和个人隐私。
+只输出以下四段纯文本。每个方括号标签原样单独占一行，下一行写对应内容。没有信息的段落留空。不要写开场白、代码围栏或结语。
+
+[GOAL]
+要完成的目标、交付物和新 AI 的角色
+[RULES]
+已敲定的决定、约束和不能改动的内容
+[STATE]
+已完成的工作、关键材料、已验证结果和仍待解决的问题
+[NEXT]
+下一步具体行动、期望的输出格式和验收标准`,
+      packed:'已复制打包指令，发给旧 AI 后把回复粘贴回来即可自动填表！',
+      pasteHint:'粘贴旧 AI 的回复、Markdown、XML 或普通笔记…',
+      pasteSample:'填入后会替换示例。没有分段的文字会放入「当前进度」。',
+      pasteHelp:'只填入识别到的栏目。普通笔记会追加到「当前进度」，其他栏目保持不变。',
+      replaceWarning:'将替换以下栏目的已有内容：', replace:'确认替换', filled:'已自动填入 {n} 栏，请核对内容',
+      asNotes:'未识别到分段，已将笔记放入「当前进度」', emptySections:'没有找到正文，请在标签下方补充内容。',
+      share:'分享链接', copyLink:'复制分享链接', shareHint:'复制分享链接。任何获得链接的人都能读取整张卡片。',
+      linkCopied:'分享链接已复制。持有链接的人可读整张卡片，请勿分享敏感内容。',
+      shared:'已加载分享的交接卡 · 可直接复制或保存到你的卡片库',
+      linkTooLong:'分享链接超过 6000 个字符，请改用下载 .md 分享。', invalidLink:'分享链接无效或不完整，当前内容未更改。',
+      cannotShare:'卡片含有不支持的字符，请改用下载 .md 分享。',
+      lead:'换 AI，', accent:'不失忆', sub:'30 秒生成交接卡，把目标、规则和进度带到下一段对话。',
+      templates:'选择交接模板', tabs:['内容创作','代码开发','商业策略','英文写作','空白卡片'],
+      names:['短视频改稿','多 Agent 编程','商业策略与深度分析','英文写作与跨境沟通','自定义交接卡'],
+      starters:[
+        [
+          '你是短视频编导。帮我打磨一条 60 秒口播稿，主题是「下班后的两小时」。',
+          '保留第一人称，像和朋友聊天。多用短句，不灌鸡汤，不编造经历。',
+          '正文和结尾已定。原开头是「下班后有两小时，怎么还是没时间？」',
+          '只改开头，给出 3 个版本。每版不超过 30 字，前 3 秒要有具体的冲突。'
+        ],[
+          '你是接手 Gemini 工作的 Codex 工程师。修复设置页刷新后主题丢失的问题。',
+          '沿用现有主题 API 和存储键 theme，不改公共接口，不引入新依赖。',
+          'Gemini 已定位到 src/theme.ts。切换时会写入 theme，初始化却总是读取系统偏好。',
+          '交付一个最小修复补丁。刷新后保留手选主题，无记录时跟随系统。运行现有测试并注明结果。'
+        ],[
+          '你是独立产品策略顾问。帮我判断是否值得为一款写作工具做团队版。',
+          '只依据下面的访谈笔记，区分事实与假设。不要推算市场规模或虚构付费意愿。',
+          '访谈了 6 位编辑。4 位每周和同事互改稿件，2 位只写个人博客。还没问过价格。',
+          '输出一页决策备忘录。给出一个建议、支持和反对它的证据，以及一周内能验证的一个假设。'
+        ],[
+          '你是英文商务编辑。帮我给海外合作方 Maya 写一封礼貌的跟进邮件。',
+          '用自然、简洁的美式英语。不承诺交付日期，不添加折扣，不用催促的语气。',
+          '上周已发产品演示。Maya 希望先让设计组试用，我们可以提供 5 个试用席位。',
+          '只交付一封可直接发送的英文邮件，含主题，正文不超过 100 词。结尾只询问试用人数。'
+        ],['','','','']
+      ],
+      edit:'编辑交接卡', labels:['目标与角色','已敲定铁律','当前进度与上下文','下一步与验收标准'],
+      hints:['要交付什么？希望 AI 扮演什么角色？','哪些事实、语气或接口已确定？哪些绝对不能动？','写下已完成的工作，贴上关键片段或链接。','这次只要什么产出？满足哪些条件才算完成？'],
+      score:'防失忆完整度', complete:'四项均已填写。请核对约束和验收标准。', missing:'还缺', join:'、',
+      unsaved:'有未保存的修改', preview:'实时预览', emptyPreview:'在任意一栏输入内容，即可预览交接提示词。',
+      format:'目标 AI 与输出格式', short:['通用 Markdown','Codex / Claude Code','ChatGPT / Gemini','XML 标签'],
+      options:['通用 Markdown','Codex / Claude Code · 工程简报','ChatGPT / Gemini · 对话提示词','XML 标签 · 高精度'],
+      engineering:['任务与角色','固定约束与禁改范围','当前实现与线索','下一步交付与验收'],
+      engStart:'工程交接', engEnd:'先核对现状，再做最小必要改动。区分已验证和未验证的结果。',
+      dialogue:['你的任务','请严格遵守','我们已进行到这里','这次请交付'],
+      intro:'请接着以下进度继续。', outro:'如果缺少完成任务的关键信息，先问我一个具体问题，不要猜测。',
+      chars:' 字符', expand:'展开预览', copy:'复制提示词', copied:'提示词已复制', download:'下载 .md',
+      manual:'浏览器未允许自动复制。已选中文本，请按 ⌘C、Ctrl+C 或长按复制。', downloadFailed:'下载未启动，请复制提示词或换用其他浏览器。',
+      privacy:'仅在本地运行，内容不会上传', library:'卡片库', save:'保存卡片', name:'卡片名称', saveAs:'另存为新卡片',
+      confirm:'保存', update:'更新卡片', saved:'已保存到卡片库', temporary:'已暂存，请在关闭页面前导出 JSON',
+      local:'卡片保存在此浏览器。清除浏览器数据前，请导出 JSON 备份。',
+      unavailable:'无法写入本地存储，卡片仅在本页暂存。关闭前请导出 JSON 备份。',
+      damaged:'无法读取原卡片库，已保留原数据。新卡片仅在本页暂存，请导出 JSON 备份。',
+      conflict:'卡片库已在其他页面更改。本页修改暂存在内存中，请导出 JSON 后重新载入并导入。',
+      invalidName:'请输入卡片名称', duplicate:'创建副本', suffix:'副本', remove:'删除', open:'打开',
+      removed:'卡片已删除', restored:'已恢复', undo:'撤销', switched:'已切换，之前的编辑未保存', close:'关闭',
+      noCards:'还没有卡片，点击「保存卡片」即可在这里复用。',
+      import:'导入 JSON', export:'导出 JSON', imported:'已导入 {n} 张卡片', same:'没有新卡片，已跳过相同内容',
+      badBackup:'无法导入，请选择有效的 ContextCard JSON 备份。现有卡片未更改。'
+    },
+    en: {
+      title:'ContextCard · 30-second AI handoff | LightForge',
+      portal:'← LightForge Tools', pack:'Ask Old AI to Pack', paste:'Paste & Auto-Fill', parse:'Parse & Auto-Fill', cancel:'Cancel',
+      packPrompt:`Summarize this conversation so a new AI can continue where we left off. Write in English. Keep essential quotes, file names, numbers and technical terms intact. Follow my latest confirmed instructions. Never invent details. Omit passwords, keys and private personal data.
+Return only the four plain-text sections below. Keep each bracketed tag exactly as written on its own line. Put the content on the lines below it. Leave unknown sections empty. No preamble, code fences or closing remarks.
+
+[GOAL]
+The objective, deliverable and role of the next AI
+[RULES]
+Confirmed decisions, constraints and what must stay unchanged
+[STATE]
+Progress so far, key materials, verified results and unresolved issues
+[NEXT]
+The next action, expected output format and acceptance criteria`,
+      packed:'Packing prompt copied. Send it to your old AI, then paste the reply here to fill your card.',
+      pasteHint:'Paste an AI reply, Markdown, XML or plain notes…',
+      pasteSample:'Your text will replace the example. Unstructured notes go into Current state.',
+      pasteHelp:'Only recognized sections are filled. Plain notes are appended to Current state. Other sections stay intact.',
+      replaceWarning:'This will replace your text in these sections: ', replace:'Replace text', filled:'Filled {n} section(s). Review your card.',
+      asNotes:'No headings found. Notes added to Current state.', emptySections:'No content found. Add text below the tags.',
+      share:'Share Link', copyLink:'Copy Share Link', shareHint:'Copy Share Link. Anyone with the link can read the entire card.',
+      linkCopied:'Link copied. Anyone with the link can read this card. Avoid sharing sensitive details.',
+      shared:'Shared handoff loaded · Copy it or save it to your library.',
+      linkTooLong:'This link exceeds 6,000 characters. Download and share the .md file instead.',
+      invalidLink:'Invalid or incomplete share link. Your card is unchanged.',
+      cannotShare:'This card contains unsupported characters. Download the .md file to share it.',
+      lead:'Switch AI, ', accent:'keep context.', sub:'Build a handoff card in 30 seconds. Pick up where you left off in any AI chat.',
+      templates:'Choose a starting template', tabs:['Content','Coding','Strategy','English','Blank'],
+      names:['Content & Script Polish','Coding & Multi-Agent Dev','Strategy & Research','English & Global Comms','Custom Handoff'],
+      starters:[
+        [
+          'Act as a video editor. Polish my 60-second script, “Two Hours After Work.”',
+          'Keep my first-person voice. Use short, casual lines. No pep talks or invented stories.',
+          'The rest is final. My hook is “I have two free hours after work. Where do they go?”',
+          'Write 3 hooks under 15 words each. Show tension in the first 3 seconds.'
+        ],[
+          'Act as the Codex engineer taking over from Gemini. Fix the theme resetting on refresh.',
+          'Keep the theme API and the storage key theme. No public interface changes or new dependencies.',
+          'Gemini traced it to src/theme.ts. Switching themes saves the choice, but startup always uses the system setting.',
+          'Deliver a minimal patch. A saved choice must survive reloads. Otherwise use the system theme. Run existing tests and report results.'
+        ],[
+          'Act as a product strategist. Help me decide whether to build a team plan for a writing app.',
+          'Use only the interview notes below. Separate evidence from assumptions. Do not infer market size or willingness to pay.',
+          'I spoke to 6 editors. Four review drafts with colleagues weekly. Two only write personal blogs. Pricing never came up.',
+          'Write a one-page decision memo with a recommendation, evidence for and against it, and one hypothesis we can test this week.'
+        ],[
+          'Act as my English business editor. Write a friendly follow-up email to our overseas partner Maya.',
+          'Use plain US English. Avoid pressure, discounts and promises about delivery dates.',
+          'I sent a product demo last week. Maya wants her design team to try it first. We can offer 5 trial seats.',
+          'Return one ready-to-send email with a subject line and a body under 100 words. End by asking only how many seats she needs.'
+        ],['','','','']
+      ],
+      edit:'Edit handoff', labels:['Goal & role','Locked decisions & constraints','Current state & context','Next step & acceptance criteria'],
+      hints:['What should we deliver? What role should the AI play?','Which facts, style rules or interfaces must stay unchanged?','What is done? Paste a key excerpt or link.','Name one deliverable and describe how to check it.'],
+      score:'Completeness', complete:'All four sections filled. Check the constraints and acceptance criteria.', missing:'Missing', join:', ',
+      unsaved:'Unsaved changes', preview:'Live preview', emptyPreview:'Fill in any section to preview your handoff.',
+      format:'Target AI and output format', short:['Universal Markdown','Codex / Claude Code','ChatGPT / Gemini','XML tags'],
+      options:['Universal Markdown','Codex / Claude Code · Engineering brief','ChatGPT / Gemini · Dialogue prompt','XML tags · High precision'],
+      engineering:['Objective & role','Fixed constraints & protected scope','Implementation state & evidence','Next deliverable & acceptance tests'],
+      engStart:'Engineering handoff', engEnd:'Check the current state first. Make the smallest necessary change. Distinguish verified results from unverified ones.',
+      dialogue:['Your task','Please follow these rules','Where we left off','What I need next'],
+      intro:'Please pick up where we left off.', outro:'If a critical detail is missing, ask one specific question before making assumptions.',
+      chars:' characters', expand:'Expand preview', copy:'Copy prompt', copied:'Prompt copied', download:'Get .md',
+      manual:'Automatic copying was blocked. The text is selected. Press ⌘C, Ctrl+C or long-press to copy.', downloadFailed:'Download unavailable. Copy the prompt or try another browser.',
+      privacy:'Runs locally. No server uploads.', library:'Card library', save:'Save card', name:'Card name', saveAs:'Save as new',
+      confirm:'Save', update:'Update card', saved:'Saved to your library', temporary:'Saved for this session. Export JSON before closing.',
+      local:'Cards live in this browser. Export a JSON backup before clearing browser data.',
+      unavailable:'Local storage is unavailable. Cards are in memory only. Export JSON before closing this page.',
+      damaged:'The original library could not be read and was left intact. New cards are temporary. Export JSON before closing.',
+      conflict:'Another tab changed the library. Your changes are in memory. Export JSON, reload and import to merge.',
+      invalidName:'Enter a card name', duplicate:'Duplicate', suffix:'copy', remove:'Delete', open:'Open',
+      removed:'Card deleted', restored:'Restored', undo:'Undo', switched:'Switched cards. Previous edits were unsaved.', close:'Close',
+      noCards:'Your library is empty. Choose “Save card” to reuse a handoff here.',
+      import:'Import JSON', export:'Export JSON', imported:'Imported {n} card(s)', same:'No new cards. Identical copies were skipped.',
+      badBackup:'Choose a valid ContextCard JSON backup. Your existing cards are unchanged.'
+    }
+  };
+
+  const libKey = 'lightforge.contextcard.library.v1';
+  const langKey = 'lightforge.contextcard.language';
+  let lang = /^zh\b/i.test(navigator.language) ? 'zh' : 'en';
+  try {
+    const preference = localStorage.getItem(langKey);
+    if (preference === 'zh' || preference === 'en') lang = preference;
+  } catch { /* Language switching also works without storage. */ }
+  const t = () => copy[lang];
+  let library = [], lastStored = null, storageIssue = '';
+  let active = null, template = 0, output = '', dirty = false;
+  const fields = keys.slice(0,4).map((_,i) => {
+    const box = element('div','field');
+    const label = element('label');
+    const field = element('textarea');
+    field.id = label.htmlFor = 'field' + i;
+    field.rows = 2;
+    field.dir = 'auto';
+    field.autocomplete = 'off';
+    const index = element('span','index','0' + (i+1));
+    index.setAttribute('aria-hidden','true');
+    label.append(index,element('span'));
+    box.append(label,field);
+    $('fields').append(box);
+    field.addEventListener('input',render);
+    return field;
+  });
+  const tabs = keys.map((key,i) => {
+    const button = element('button','template');
+    button.append(icon(key),element('span'));
+    button.addEventListener('click', () => switchTo(null, i));
+    $('templates').append(button);
+    return button;
+  });
+  function describe(button, text) {
+    button.title = text;
+    button.setAttribute('aria-label', text);
+  }
+  function translate(next) {
+    const previous = t();
+    lang = next;
+    const dict = t();
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = dict.title;
+    document.querySelectorAll('[data-t]').forEach(node => { node.textContent = dict[node.dataset.t]; });
+    for (const locale of ['zh','en']) $(locale).setAttribute('aria-pressed', String(lang === locale));
+    $('templates').setAttribute('aria-label',dict.templates);
+    tabs.forEach((tab,i) => {
+      tab.lastChild.textContent = dict.tabs[i];
+      tab.title = dict.names[i];
+    });
+    fields.forEach((field,i) => {
+      field.labels[0].lastChild.textContent = dict.labels[i];
+      field.placeholder = dict.hints[i];
+      // Translate only untouched sample text. Saved cards and personal edits stay verbatim.
+      if (!active && field.value === previous.starters[template][i]) field.value = dict.starters[template][i];
+    });
+    $('format').setAttribute('aria-label',dict.format);
+    Array.from($('format').options).forEach((opt,i) => { opt.textContent = dict.options[i]; });
+    $('prompt').setAttribute('aria-label',dict.preview);
+    document.querySelectorAll('.close').forEach(button => describe(button,dict.close));
+    describe($('expand'),dict.expand);
+    $('share').title = dict.shareHint;
+    $('share').setAttribute('aria-label',dict.copyLink);
+    $('pasteText').placeholder = dict.pasteHint;
+    $('dirty').title = dict.unsaved;
+    $('cardName').setCustomValidity('');
+    updateStorageUI();
+    render();
+  }
+  for (const locale of ['zh','en']) {
+    $(locale).addEventListener('click',() => {
+      if (locale === lang) return;
+      dismiss();
+      translate(locale);
+      try { localStorage.setItem(langKey,lang); } catch { /* Session preference only. */ }
+    });
+  }
+
+  // Keep the rendered preview, clipboard, counter and download on one plain-text source.
+  const xmlTags = ['goal_and_role','locked_decisions','current_state','next_step_and_acceptance'];
+  const escapeXML = value => value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'\uFFFD')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  function buildPreview(values, format) {
+    const dict = t();
+    const content = document.createDocumentFragment();
+    let part;
+    function add(text, style) {
+      if (!part) {
+        part = element('span','part');
+        content.append(part);
+      }
+      part.append(element('span',style,text));
+    }
+    function gap() {
+      if (part) {
+        content.append(element('span','space','\n\n'));
+        part = null;
+      }
+    }
+    if (values.some(Boolean)) {
+      if (format === 'xml') {
+        add('<handoff>','syntax');
+        values.forEach((value,i) => {
+          if (!value) return;
+          add('\n  <' + xmlTags[i] + '>','syntax');
+          add(escapeXML(value));
+          add('</' + xmlTags[i] + '>','syntax');
+        });
+        add('\n</handoff>','syntax');
+      } else {
+        const engineering = format === 'engineering';
+        const dialogue = format === 'dialogue';
+        const labels = engineering ? dict.engineering : dialogue ? dict.dialogue : dict.labels;
+        if (engineering) add('# ' + dict.engStart,'heading');
+        if (dialogue) add(dict.intro);
+        values.forEach((value,i) => {
+          if (!value) return;
+          gap();
+          if (!dialogue) add('## ', 'syntax');
+          add(labels[i] + (dialogue ? (lang === 'zh' ? '：' : ':') : '') + '\n','heading');
+          add(value);
+        });
+        if (engineering || dialogue) {
+          gap();
+          add(engineering ? dict.engEnd : dict.outro);
+        }
+      }
+    }
+    $('prompt').replaceChildren(content);
+    return $('prompt').textContent;
+  }
+
+  function readFields() { return fields.map(field => field.value); }
+  function render() {
+    const dict = t();
+    const values = readFields();
+    const filled = values.map(value => value.trim() ? value : '');
+    const missing = dict.labels.filter((_,i) => !filled[i]);
+    const percent = (4 - missing.length) * 25;
+    const format = $('format').value;
+    const original = active ? active.fields : dict.starters[template];
+    dirty = Boolean(active?.shared) || values.some((v,i) => v !== original[i]) || Boolean(active && format !== active.format);
+    $('sharedBanner').hidden = !active?.shared;
+    $('editLabel').textContent = active ? active.name : dict.edit;
+    $('editLabel').title = $('editLabel').textContent;
+    $('dirty').hidden = !dirty;
+    tabs.forEach((tab,i) => tab.setAttribute('aria-pressed',String(i === template)));
+    $('formatText').textContent = dict.short[formats.indexOf(format)];
+    $('format').title = dict.options[formats.indexOf(format)];
+    $('percent').textContent = percent + '%';
+    $('arc').style.strokeDasharray = percent + ' 100';
+    $('arc').style.opacity = percent ? '1' : '0';
+    $('tick').style.display = missing.length ? 'none' : '';
+    const message = missing.length ? dict.missing + (lang === 'zh' ? '：' : ': ') + missing.join(dict.join) : dict.complete;
+    $('score').title = message;
+    $('score').setAttribute('aria-label', dict.score + ' ' + percent + '%. ' + message);
+    $('missing').textContent = message;
+    $('reminder').hidden = !missing.length;
+    output = buildPreview(filled,format);
+    let chars = 0, ascii = 0;
+    for (const char of output) {
+      chars++;
+      if (char.codePointAt(0) < 128) ascii++;
+    }
+    const tokens = Math.ceil(ascii/4 + chars-ascii);
+    $('chars').textContent = chars.toLocaleString(lang) + dict.chars;
+    $('tokens').textContent = '≈ ' + tokens.toLocaleString(lang) + ' tokens';
+    $('emptyPreview').hidden = Boolean(output);
+    $('prompt').hidden = !output;
+    document.querySelectorAll('.copy,#share,#download,#expand,#save').forEach(button => { button.disabled = !output; });
+  }
+  function nextMissing() {
+    const field = fields.find(node => !node.value.trim());
+    if (field) field.focus();
+    else notify(t().complete);
+  }
+  $('score').addEventListener('click', nextMissing);
+  $('reminder').addEventListener('click', nextMissing);
+  $('format').addEventListener('change',() => {
+    $('prompt').scrollTop = 0;
+    render();
+  });
+  function loadDraft(card, index, values, format) {
+    active = card;
+    template = index;
+    fields.forEach((field,i) => {
+      field.value = values[i];
+      field.scrollTop = 0;
+      field.style.height = '';
+    });
+    $('format').value = format;
+    $('prompt').scrollTop = 0;
+    render();
+  }
+  function snapshot() { return [active, template, readFields(), $('format').value]; }
+  function switchTo(card, index) {
+    const prior = snapshot();
+    const warn = dirty;
+    dismiss();
+    loadDraft(card, index, card ? card.fields : t().starters[index], card ? card.format : prior[3]);
+    if (warn) notify(t().switched, () => loadDraft(...prior));
+  }
+  $('jump').addEventListener('click',() => {
+    $('preview').scrollIntoView({block:'start'});
+    $('format').focus({preventScroll:true});
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      $('mobileBar').hidden = entry.isIntersecting || entry.boundingClientRect.top < 0;
+    }, {rootMargin:'0px 0px -78px 0px'});
+    observer.observe($('preview'));
+  }
+
+  let timer;
+  function dismiss() {
+    clearTimeout(timer);
+    $('toast').hidden = true;
+    $('undo').onclick = null;
+  }
+  function notify(message, undo) {
+    dismiss();
+    const toast = $('toast');
+    (document.querySelector('dialog[open]') || document.body).append(toast);
+    $('notice').textContent = message;
+    $('undo').hidden = !undo;
+    if (undo) $('undo').onclick = () => { dismiss(); undo(); };
+    toast.hidden = false;
+    timer = setTimeout(dismiss,undo ? 9000 : message.length > 28 ? 5200 : 3200);
+  }
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.querySelector('.close').addEventListener('click',() => dialog.close());
+    dialog.addEventListener('close',() => {
+      if (dialog.contains($('toast'))) dismiss();
+    });
+    dialog.addEventListener('click',event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+  });
+
+  function showReader(text, manual = false, title = t().preview, success = t().copied) {
+    $('readerTitle').textContent = title;
+    $('readerText').value = text;
+    $('readerCopy').lastChild.textContent = title === t().preview ? t().copy : title;
+    $('readerCopy').onclick = () => copyText(text, success, title);
+    $('manual').hidden = !manual;
+    if (!$('reader').open) $('reader').showModal();
+    $('readerText').scrollTop = 0;
+    if (manual) {
+      $('readerText').focus();
+      $('readerText').select();
+      $('readerText').setSelectionRange(0,text.length);
+    }
+  }
+  $('expand').addEventListener('click',() => showReader(output));
+  function legacyCopy(text) {
+    const previous = document.activeElement;
+    const input = element('textarea','sr');
+    input.readOnly = true;
+    input.value = text;
+    (document.querySelector('dialog[open]') || document.body).append(input);
+    try {
+      input.focus({preventScroll:true});
+      input.select();
+      input.setSelectionRange(0,text.length);
+      return document.execCommand('copy');
+    } catch { return false; }
+    finally {
+      input.remove();
+      previous.focus({preventScroll:true});
+    }
+  }
+  async function copyText(text, success, title = t().preview) {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      if (!legacyCopy(text)) {
+        showReader(text, true, title, success);
+        return;
+      }
+    }
+    $('manual').hidden = true;
+    notify(success);
+  }
+  document.querySelectorAll('.copy').forEach(button => button.addEventListener('click',() => copyText(output,t().copied)));
+  $('pack').addEventListener('click',() => copyText(t().packPrompt,t().packed,t().pack));
+
+  // Read only text. Pasted tags never become elements in the page.
+  const sectionKeys = ['goal','rules','state','next'];
+  const sectionNames = new Map();
+  const aliases = [
+    ['目标','任务目标','项目目标','角色与目标','objective','goals'],
+    ['规则','已敲定','铁律','约束','constraints','decisions','locked decisions'],
+    ['进度','状态','现状','当前','当前状态','当前进度','上下文','current','current state','progress','context','status'],
+    ['下一步','下一步行动','验收标准','next step','next steps','action items']
+  ];
+  for (const labels of [sectionKeys, ...Object.values(copy).flatMap(d => [d.labels,d.engineering,d.dialogue])]) {
+    labels.forEach((name,i) => sectionNames.set(name.toLowerCase(),i));
+  }
+  aliases.forEach((names,i) => names.forEach(name => sectionNames.set(name,i)));
+  const headingStarts = [
+    /^(?:(?:项目|任务)?目标|goal\b|objective\b)/i,
+    /^(?:已敲定|规则|约束|rules?\b|locked decisions\b)/i,
+    /^(?:当前(?:进度|状态)|current\b|state\b)/i,
+    /^(?:下一步|next\b)/i
+  ];
+  function readHeading(line) {
+    let text = line.trim().replace(/^>\s*/, '');
+    const markdown = /^(?:#{1,6}|\*\*|__)/.test(text);
+    text = text.replace(/^#{1,6}\s*/, '').replace(/^(?:\d+[.)、]|[-+*]\s)\s*/, '').replace(/^(?:\*\*|__)/, '');
+    const tag = text.match(/^(?:\[([^\]]{1,80})\]|【([^】]{1,80})】)(.*)$/);
+    const label = tag || text.match(/^(.{1,80}?)(?:[：:]|\s+[-–—]\s+)(.*)$/);
+    if (!label && (!markdown || text.length > 100)) return null;
+    const name = (tag ? tag[1] || tag[2] : label ? label[1] : text)
+      .replace(/(?:\*\*|__|\s+#+)\s*$/, '').trim().toLowerCase();
+    let index = sectionNames.get(name);
+    if (index === undefined && (markdown || tag)) index = headingStarts.findIndex(re => re.test(name));
+    if (index === undefined || index < 0) return null;
+    const body = tag ? tag[3] : label ? label[2] : '';
+    return {index, body:body.replace(/^(?:\*\*|__)?\s*[:：]?\s*/, '')};
+  }
+  const xmlEntities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+  function readXMLSections(text, sections) {
+    let open = null, found = false;
+    for (const tag of text.matchAll(/<(\/?)([a-z_]+)\s*>/gi)) {
+      const name = tag[2].toLowerCase();
+      const index = xmlTags.includes(name) ? xmlTags.indexOf(name) : sectionKeys.indexOf(name);
+      if (index < 0) continue;
+      if (!tag[1]) open = {name,start:tag.index + tag[0].length};
+      else if (open?.name === name) {
+        const value = text.slice(open.start,tag.index).replace(/&(amp|lt|gt|quot|apos);/g,(_,key) => xmlEntities[key]);
+        sections[index].push(value);
+        open = null;
+        found = true;
+      }
+    }
+    return found;
+  }
+  function parseHandoff(raw) {
+    const sections = sectionKeys.map(() => []);
+    if (!readXMLSections(raw,sections)) {
+      let current = -1, wrapper = '', code = '';
+      for (const line of raw.split(/\r\n?|\n/)) {
+        // Ignore an AI reply's outer fence, but preserve code examples inside a section.
+        const fence = line.trimStart().match(/^(\x60{3}|~~~)/)?.[1];
+        if (current < 0 && fence) { wrapper = fence; continue; }
+        if (fence && fence === wrapper) break;
+        if (code || fence) {
+          sections[current].push(line);
+          code = fence === code ? '' : code || fence;
+          continue;
+        }
+        // An AI may put several bracketed sections on one line.
+        const parts = line.replace(/([^\s#*_])[ \t]*(?=\[(?:goal|rules|state|next)\])/gi,'$1\n').split('\n');
+        for (const part of parts) {
+          const heading = readHeading(part);
+          if (heading) {
+            current = heading.index;
+            if (heading.body) sections[current].push(heading.body);
+          } else if (current >= 0) sections[current].push(part);
+        }
+      }
+      if (current < 0) return null;
+      // Ignore the closing instructions on cards exported in engineering or dialogue mode.
+      const last = sections[current];
+      if (last.at(-2) === '' && Object.values(copy).some(d => [d.engEnd,d.outro].includes(last.at(-1)))) last.pop();
+    }
+    return sections.map(lines => lines.join('\n').trim());
+  }
+
+  function resetParse() {
+    $('pasteWarning').hidden = true;
+    $('parse').textContent = t().parse;
+    $('parse').disabled = !$('pasteText').value.trim();
+  }
+  $('paste').addEventListener('click',() => {
+    dismiss();
+    $('pasteHelp').textContent = !active && !dirty && keys[template] !== 'blank' ? t().pasteSample : t().pasteHelp;
+    resetParse();
+    $('pasteSheet').showModal();
+    $('pasteText').focus();
+  });
+  $('cancelPaste').addEventListener('click',() => $('pasteSheet').close());
+  $('pasteSheet').addEventListener('close',() => { $('pasteText').value = ''; });
+  $('pasteText').addEventListener('input',resetParse);
+  $('parse').addEventListener('click',() => {
+    const raw = $('pasteText').value.trim();
+    if (!raw) return;
+    const prior = snapshot();
+    const sample = !active && !dirty;
+    const values = sample ? ['', '', '', ''] : readFields();
+    const parsed = parseHandoff(raw);
+    let message = t().asNotes;
+    if (parsed) {
+      const count = parsed.filter(Boolean).length;
+      if (!count) { notify(t().emptySections); return; }
+      const conflicts = t().labels.filter((_,i) => parsed[i] && values[i].trim() && values[i] !== parsed[i]);
+      if (conflicts.length && $('pasteWarning').hidden) {
+        $('pasteWarning').textContent = t().replaceWarning + conflicts.join(t().join);
+        $('pasteWarning').hidden = false;
+        $('parse').textContent = t().replace;
+        return;
+      }
+      parsed.forEach((value,i) => { if (value) values[i] = value; });
+      message = t().filled.replace('{n}',String(count));
+    } else {
+      values[2] = values[2].trim() ? values[2] + '\n\n' + raw : raw;
+    }
+    $('pasteSheet').close();
+    loadDraft(active,sample ? keys.indexOf('blank') : template,values,$('format').value);
+    notify(message,() => loadDraft(...prior));
+  });
+
+  // Share a snapshot, never library IDs, storage preferences, or query parameters.
+  const maxURL = 6000;
+  const maxBytes = maxURL * 3 / 4;
+  function validShare(card) {
+    if (!card || typeof card !== 'object' || Array.isArray(card) || Object.keys(card).length !== 4) return false;
+    const {title,lang,format,fields} = card;
+    const validText = s => typeof s === 'string' && s.length <= maxBytes &&
+      !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff]/u.test(s);
+    return validText(title) && title.trim() && title.length <= 100 && !/[\r\n\t]/.test(title) &&
+      (lang === 'zh' || lang === 'en') && formats.includes(format) &&
+      Array.isArray(fields) && fields.length === 4 && fields.every(validText) && fields.some(s => s.trim());
+  }
+  function base64url(bytes) {
+    return btoa(bytes).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function encodeShare(card) {
+    const bytes = encodeURIComponent(JSON.stringify(card)).replace(/%([0-9A-F]{2})/g,(_,hex) => String.fromCharCode(parseInt(hex,16)));
+    return base64url(bytes);
+  }
+  function decodeShare(payload) {
+    if (!/^[A-Za-z0-9_-]+$/.test(payload)) throw Error('base64url');
+    const bytes = atob(payload.replace(/-/g,'+').replace(/_/g,'/'));
+    if (base64url(bytes) !== payload) throw Error('noncanonical');
+    // decodeURIComponent rejects invalid UTF-8 instead of silently altering the text.
+    const encoded = Array.from(bytes,c => '%' + c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+    const card = JSON.parse(decodeURIComponent(encoded));
+    if (!validShare(card)) throw Error('schema');
+    return card;
+  }
+  $('share').addEventListener('click',() => {
+    const card = {title:active ? active.name : t().names[template],lang,format:$('format').value,fields:readFields()};
+    if (card.fields.some(s => s.length > maxBytes)) { notify(t().linkTooLong); return; }
+    if (!validShare(card)) { notify(t().cannotShare); return; }
+    // Build a separate URL so copying never puts a private draft in the sender's history.
+    const url = new URL(/^https?:$/.test(location.protocol) ? location.href : document.querySelector('link[rel="canonical"]').href);
+    url.username = url.password = url.search = '';
+    url.hash = 'card=' + encodeShare(card);
+    if (url.href.length > maxURL) { notify(t().linkTooLong); return; }
+    copyText(url.href,t().linkCopied,t().copyLink);
+  });
+  function loadShare() {
+    if (!location.hash.startsWith('#card=')) return;
+    if (location.href.length > maxURL) { notify(t().linkTooLong); return; }
+    let card;
+    try { card = decodeShare(location.hash.slice(6)); }
+    catch { notify(t().invalidLink); return; }
+    const prior = snapshot(), previousLang = lang, warn = dirty;
+    dismiss();
+    document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
+    // A received card has no local ID. Saving it always creates a new library entry.
+    const draft = {name:card.title,fields:card.fields,format:card.format,shared:true};
+    if (card.lang !== lang) translate(card.lang);
+    loadDraft(draft,keys.indexOf('blank'),draft.fields,draft.format);
+    if (warn) notify(t().switched,() => {
+      translate(previousLang);
+      loadDraft(...prior);
+    });
+  }
+
+  function download(text,type,filename) {
+    let url;
+    try {
+      url = URL.createObjectURL(new Blob([text],{type:type + ';charset=utf-8'}));
+      const link = element('a');
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+    } catch { notify(t().downloadFailed); }
+    finally { if (url) setTimeout(() => URL.revokeObjectURL(url),30000); }
+  }
+  $('download').addEventListener('click',() => {
+    const name = (active ? active.name : t().names[template]).replace(/[<>:"/\\|?*\u0000-\u001f\u202a-\u202e]/g,'_');
+    download(output,'text/markdown','ContextCard-' + Array.from(name).slice(0,55).join('') + '.md');
+  });
+
+  // Accept only our data schema. Never apply arbitrary imported keys to objects or DOM.
+  function encode(cards) {
+    return JSON.stringify({app:'ContextCard',version:1,cards});
+  }
+  function decode(raw) {
+    const data = JSON.parse(raw);
+    if (!data || data.app !== 'ContextCard' || data.version !== 1 || !Array.isArray(data.cards)) throw Error('schema');
+    const ids = new Set();
+    return data.cards.map(item => {
+      if (!item || typeof item !== 'object') throw Error('card');
+      const {id,name,template,format,fields,updated} = item;
+      if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(id) || ids.has(id) ||
+          typeof name !== 'string' || !name.trim() || name.length > 100 || /[\r\n]/.test(name) ||
+          !keys.includes(template) || !formats.includes(format) ||
+          !Array.isArray(fields) || fields.length !== 4 || !fields.every(x => typeof x === 'string') ||
+          !Number.isSafeInteger(updated) || updated < 0 || updated > 8640000000000000) throw Error('card');
+      ids.add(id);
+      return {id,name:name.trim(),template,format,fields:fields.map(v => v.replace(/\r\n?/g,'\n')),updated};
+    });
+  }
+  function newId() {
+    if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  }
+  function loadLibrary() {
+    try {
+      lastStored = localStorage.getItem(libKey);
+      if (lastStored !== null) library = decode(lastStored);
+    } catch { storageIssue = lastStored === null ? 'unavailable' : 'damaged'; }
+  }
+  function updateStorageUI() {
+    $('storageWarning').textContent = storageIssue ? t()[storageIssue] : '';
+    $('storageWarning').hidden = !storageIssue;
+    $('libNote').textContent = $('saveNote').textContent = t()[storageIssue || 'local'];
+    $('libNote').classList.toggle('warning',Boolean(storageIssue));
+    $('saveNote').classList.toggle('warning',Boolean(storageIssue));
+    $('libCount').textContent = String(library.length);
+    $('libCount').hidden = !library.length;
+    $('libraryBtn').title = t().library;
+    $('export').disabled = !library.length;
+  }
+  function persist() {
+    // Keep the in-memory library usable, even on quota errors or concurrent edits.
+    if (storageIssue !== 'damaged' && storageIssue !== 'conflict') {
+      try {
+        if (localStorage.getItem(libKey) !== lastStored) storageIssue = 'conflict';
+        else {
+          const next = encode(library);
+          localStorage.setItem(libKey,next);
+          lastStored = next;
+          storageIssue = '';
+        }
+      } catch { storageIssue = 'unavailable'; }
+    }
+    updateStorageUI();
+    if ($('library').open) listCards();
+  }
+  function showSave() {
+    dismiss();
+    const editing = Boolean(active && library.some(card => card.id === active.id));
+    $('cardName').value = active ? active.name : t().names[template];
+    $('cardName').setCustomValidity('');
+    $('saveConfirm').textContent = editing ? t().update : t().confirm;
+    $('saveAs').hidden = !editing;
+    $('saveSheet').showModal();
+    $('cardName').focus();
+    $('cardName').select();
+  }
+  function saveCard(asNew) {
+    const name = $('cardName').value.trim();
+    if (!name) {
+      $('cardName').setCustomValidity(t().invalidName);
+      $('cardName').reportValidity();
+      return;
+    }
+    const replace = !asNew && active && library.some(card => card.id === active.id);
+    const card = {
+      id:replace ? active.id : newId(),name,template:keys[template],format:$('format').value,
+      fields:readFields(),updated:Date.now()
+    };
+    active = card;
+    library = [card, ...library.filter(item => item.id !== card.id)];
+    persist();
+    render();
+    $('saveSheet').close();
+    notify(t()[storageIssue ? 'temporary' : 'saved']);
+  }
+  $('save').addEventListener('click',showSave);
+  $('cardName').addEventListener('input',() => $('cardName').setCustomValidity(''));
+  $('saveForm').addEventListener('submit',event => { event.preventDefault(); saveCard(false); });
+  $('saveAs').addEventListener('click',() => saveCard(true));
+
+  function duplicate(card) {
+    const name = card.name.slice(0,92).trimEnd() + ' · ' + t().suffix;
+    library.unshift({...card, id:newId(), name, updated:Date.now()});
+    persist();
+    $('cards').scrollTop = 0;
+    notify(t()[storageIssue ? 'temporary' : 'saved']);
+  }
+  function removeCard(card) {
+    const index = library.indexOf(card);
+    const wasActive = active === card;
+    library.splice(index,1);
+    if (wasActive) {
+      active = null;
+      render();
+    }
+    persist();
+    notify(t().removed,() => {
+      library.splice(index,0,card);
+      if (wasActive) {
+        active = card;
+        render();
+      }
+      persist();
+      notify(t().restored);
+    });
+  }
+  function listCards() {
+    const list = $('cards');
+    list.replaceChildren();
+    if (!library.length) {
+      const empty = element('div','empty');
+      empty.append(icon('library'),element('span','',t().noCards));
+      list.append(empty);
+    }
+    for (const card of library) {
+      const row = element('div','card row');
+      if (card === active) row.classList.add('current');
+      const open = element('button','open-card');
+      const date = new Date(card.updated).toLocaleDateString(lang);
+      const meta = t().short[formats.indexOf(card.format)] + ' · ' + date;
+      open.append(element('span','card-name truncate',card.name),element('span','card-meta truncate',meta));
+      describe(open,t().open + ' ' + card.name);
+      open.addEventListener('click',() => {
+        $('library').close();
+        switchTo(card,keys.indexOf(card.template));
+      });
+      row.append(open);
+      for (const [action, symbol, handler] of [['duplicate','copy',duplicate],['remove','trash',removeCard]]) {
+        const button = element('button','small-btn ' + (action === 'remove' ? 'danger' : action));
+        button.append(icon(symbol));
+        describe(button,t()[action] + ' ' + card.name);
+        button.addEventListener('click',() => handler(card));
+        row.append(button);
+      }
+      list.append(row);
+    }
+  }
+  $('libraryBtn').addEventListener('click',() => {
+    dismiss();
+    listCards();
+    $('library').showModal();
+  });
+  $('export').addEventListener('click',() => {
+    download(encode(library),'application/json','ContextCard-' + new Date().toISOString().slice(0,10) + '.json');
+  });
+  function signature(card) {
+    return JSON.stringify([card.name,card.template,card.format,card.fields]);
+  }
+  $('import').addEventListener('click',() => $('backup').click());
+  $('backup').addEventListener('change',async event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    let cards;
+    try {
+      cards = decode((await file.text()).replace(/^\uFEFF/,''));
+    } catch {
+      notify(t().badBackup);
+      return;
+    }
+    const existing = new Set(library.map(signature));
+    const ids = new Set(library.map(card => card.id));
+    const additions = [];
+    for (const card of cards) {
+      if (existing.has(signature(card))) continue;
+      while (ids.has(card.id)) card.id = newId();
+      ids.add(card.id);
+      additions.push(card);
+    }
+    if (!additions.length) { notify(t().same); return; }
+    library = additions.concat(library);
+    persist();
+    notify(storageIssue ? t().temporary : t().imported.replace('{n}',String(additions.length)));
+  });
+
+  loadLibrary();
+  loadDraft(null,0,t().starters[0],'markdown');
+  translate(lang);
+  window.addEventListener('hashchange',loadShare);
+  loadShare();
+})();
+</script>
+</body>
+</html>

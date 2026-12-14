@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="把复杂变顺手。用 ContextCard 把项目交给下一个 AI，用 WordWeb 从生活场景练口语。免费、免登录、无广告，数据只留在本机。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://santellanlaroccoae112-sudo.github.io/lightforge-tools/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23141518'/%3E%3Cpath fill='%23f6c570' d='M20 3Q21 18 36 20Q21 22 20 37Q19 22 4 20Q19 18 20 3'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="光铸 LightForge">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://santellanlaroccoae112-sudo.github.io/lightforge-tools/">
+<meta property="og:title" content="光铸 LightForge · 免费极简 AI 工具站">
+<meta property="og:description" content="把复杂变顺手。换 AI 不必重讲项目，练英语从一句话开始。免费、免登录、无广告。Free micro-tools for builders and learners.">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/santellanlaroccoae112-sudo/lightforge-tools">
+<meta property="og:image:alt" content="光铸 LightForge Tools · GitHub 项目预览">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chinese_local">
+<meta name="twitter:creator" content="@chinese_local">
+<meta name="twitter:title" content="光铸 LightForge · 免费极简 AI 工具站">
+<meta name="twitter:description" content="换 AI 不必重讲项目，练英语从一句话开始。Tiny tools for real daily friction. Zero login, zero bloat.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/santellanlaroccoae112-sudo/lightforge-tools">
+<meta name="twitter:image:alt" content="光铸 LightForge Tools · GitHub 项目预览">
+<title data-en="LightForge · Free Micro-Tools for Builders &amp; Learners">光铸 LightForge · 免费极简 AI 工具站</title>
+<style>
+:root{
+  --bg:#0c0d0f;--edge:#323235;--paper:#faf6ed;--muted:#b6b5b4;--gold:#f6cd88;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  color-scheme:dark;-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:var(--bg);color:var(--paper);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent;transition:color .18s,background-color .18s,border-color .18s}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+::selection{background:#f6cd88;color:#201811}
+svg{display:block;flex:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1120px,91%);margin-inline:auto}
+.row,.top,.identity,.language,.tool h2,.tags,.action,.request,.contacts,.contact,footer,.socials,.socials a{display:flex;align-items:center}
+.top,.request,footer{justify-content:space-between;gap:20px}
+header{border-bottom:1px solid #ffffff14}
+.top{min-height:76px}
+.identity{gap:10px;white-space:nowrap}
+.identity svg{width:38px;height:40px}
+.identity strong{font-size:21px;letter-spacing:.02em;font-weight:650}
+.identity b{font:normal 25px/1 var(--serif);letter-spacing:-.9px}
+.byline{color:var(--muted);font-size:13px;line-height:1.25;padding-left:18px;border-left:1px solid #3a3938;margin-left:8px}
+.nav{gap:26px;font-size:14px}
+.suggest{gap:8px;min-height:42px;color:#dedcd6}
+.suggest .icon{color:var(--gold)}
+.language{gap:2px;border-radius:11px;border:1px solid #343437;background:#151618;padding:3px}
+.language button{font-size:13px;font-weight:500;min-height:30px;border-radius:7px;padding:0 13px;color:#b4b4b6}
+.language [aria-pressed=true]{color:#ffdfa5;background:#33302b;box-shadow:inset 0 0 0 1px #ffd5971a,0 2px 6px #0003}
+.language button:hover,.suggest:hover,.socials a:hover{color:var(--gold)}
+.hero{text-align:center;position:relative;isolation:isolate;overflow:hidden;padding:clamp(46px,4.3vw,74px) 16px 48px}
+.light{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1{font-size:clamp(48px,5vw,74px);line-height:1.2;font-weight:680;letter-spacing:.035em}
+h1 em{font-style:normal;color:var(--gold);background:linear-gradient(110deg,#ffdfa5 5%,#f8c174 43%,#ffe2a8 66%,#e6a754);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.promise{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;font-size:clamp(18px,1.5vw,22px);font-weight:500;color:#e4e1dc;letter-spacing:.055em;line-height:1.4}
+.promise::before,.promise::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,#d5a355b0)}
+.promise::after{transform:rotate(180deg)}
+.hero p{color:#aba9a6;font-size:15px;margin-top:10px;letter-spacing:.015em}
+.hero .separator{margin-inline:3px}
+h1 .separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:lang(en) h1{font:normal clamp(40px,4.6vw,72px)/1.12 var(--serif);letter-spacing:-.043em}
+:lang(en) h1 em{font-style:italic}
+:lang(en) .promise,:lang(en) .hero p{letter-spacing:0}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tool{
+  --pad:clamp(24px,2.4vw,32px);
+  display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(155deg,#1a1918 0%,#141517 55%,#161719);
+  border:1px solid #393837;border-radius:22px;padding:0 var(--pad) 28px;
+  box-shadow:inset 0 1px #ffffff04,0 12px 32px #0001;
+  transition:transform .28s,border-color .28s,box-shadow .28s;
+}
+.number{position:absolute;top:22px;left:var(--pad);display:flex;align-items:center;gap:9px;font:500 11px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.12em;color:#d4b480}
+.number::after{content:"";width:26px;height:1px;background:#8e744e}
+.art{margin-inline:calc(-1 * var(--pad));position:relative;z-index:-1;background:radial-gradient(ellipse at 50% 34%,#31261b80,transparent 67%),linear-gradient(#0f1011a6,transparent)}
+.art svg{width:100%;height:auto;transition:transform .48s cubic-bezier(.2,.7,.3,1)}
+.tool h2{align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:5px;font-weight:500;line-height:1.3}
+.name{font:normal clamp(31px,2.8vw,39px)/1.2 var(--serif);letter-spacing:-.04em}
+.descriptor{font-size:16px;color:#e9d3ae;letter-spacing:.015em}
+:lang(en) .descriptor{font-size:15px;letter-spacing:0}
+.tags{flex-wrap:wrap;gap:8px;margin:13px 0 12px}
+.tags span{padding:3px 10px;border:1px solid #ffffff16;border-radius:7px;background:#ffffff08;font-size:12px;color:#cfcdca}
+.tool p{font-size:15px;line-height:1.78;color:var(--muted);margin-bottom:22px;text-wrap:pretty}
+.action{
+  margin-top:auto;align-self:flex-start;min-height:45px;padding:0 21px;gap:20px;justify-content:center;
+  background:linear-gradient(112deg,#ffe2ae 1%,#f1c17b 96%);color:#251b0c;
+  border-radius:11px;font-size:15px;font-weight:600;box-shadow:inset 0 1px #fff6,0 4px 18px #efb46409;
+}
+.action .icon{width:20px;height:20px;transition:transform .25s}
+.tool:focus-visible,.tool:hover{border-color:#86683d;box-shadow:0 16px 40px #0003}
+.tool:is(:hover,:focus-visible) .action{background:linear-gradient(112deg,#ffebc5,#ffce87)}
+.tool:is(:hover,:focus-visible) .action .icon{transform:translateX(4px)}
+@media(hover:hover){
+  .tool:hover{transform:translateY(-3px)}
+  .tool:hover .art svg{transform:scale(1.045)}
+}
+.request{
+  margin-top:24px;padding:28px 31px;border:1px solid #473c2c;border-radius:20px;
+  background:radial-gradient(ellipse 65% 220% at 0% 70%,#6e4c201f,transparent),linear-gradient(102deg,#1d1b18,#171718 70%);
+}
+.invite{gap:20px}
+.bubble{width:48px;height:48px;color:var(--gold)}
+.request h2{font-size:21px;letter-spacing:.01em;line-height:1.45;font-weight:600}
+.request p{font-size:14px;color:var(--muted);margin-top:4px}
+.request strong{color:var(--gold);font-weight:550}
+.contacts{gap:12px}
+.contact{gap:9px;white-space:nowrap;padding:0 17px;justify-content:center;min-height:44px;border:1px solid #4b4947;background:#222224;border-radius:11px;font-size:14px;font-weight:500}
+.contact:hover{border-color:#a38454;color:#ffdda5;background:#2c2822}
+.platform{width:18px;height:18px;fill:currentColor}
+.external{width:14px;height:14px;color:#bab8b3}
+footer{color:#a4a4a6;font-size:13px;padding-block:29px 33px}
+.socials{gap:24px}
+.socials a{gap:7px;min-height:38px}
+.socials .platform{width:16px;height:16px}
+@media(max-width:1020px){
+  .wrap{width:93%}
+  .tools{gap:16px}
+  .tool{--pad:22px;padding-bottom:23px}
+  .tool h2{column-gap:11px}
+  .descriptor,:lang(en) .descriptor{font-size:14px}
+  .request{margin-top:16px;padding:24px 22px}
+  .contacts,.contact{gap:8px}
+  .contact{padding:0 12px}
+  .invite{gap:13px}
+  .bubble{width:38px;height:38px}
+  .request h2{font-size:19px}
+  .number{top:17px;font-size:10px}
+  .number::after{width:14px}
+}
+@media(max-width:930px){
+  .byline,.bubble{display:none}
+  .tool h2{align-items:flex-start;flex-direction:column}
+  .art svg{transform:scale(1.06);margin-block:8px}
+  .tool p{font-size:14px}
+  .request{flex-wrap:wrap}
+  .socials{gap:15px}
+}
+@media(max-width:760px){
+  .wrap{width:min(92%,560px)}
+  .top{min-height:66px;gap:8px}
+  .identity{gap:7px}
+  .identity strong{font-size:18px}
+  .identity b{font-size:22px}
+  .identity svg{width:31px;height:34px}
+  .nav{gap:16px}
+  .hero{padding:42px 12px 35px}
+  .light{width:145%;left:-22.5%;opacity:.72}
+  h1{font-size:clamp(35px,10.6vw,56px)}
+  .promise{font-size:clamp(15px,3.7vw,18px);gap:8px;margin-top:12px;letter-spacing:.015em}
+  .promise::before,.promise::after{width:5vw}
+  .hero p{font-size:13px;margin-top:12px}
+  .hero p span{display:block}
+  .hero p .separator{display:none}
+  :lang(en) h1{font-size:clamp(36px,9.7vw,52px)}
+  :lang(en) h1 em{display:block}
+  .tools{grid-template-columns:minmax(0,1fr)}
+  .tool{--pad:clamp(18px,5.6vw,26px);border-radius:18px}
+  .tool h2{flex-direction:row;align-items:baseline}
+  .art svg{transform:none;margin-block:0}
+  .request{padding:22px;border-radius:18px;gap:17px}
+  .contacts{width:100%}
+  .contact{flex:1;gap:7px;padding:0 8px}
+  footer{flex-direction:column-reverse;gap:12px;padding-block:19px 29px}
+  .socials{justify-content:space-between;width:100%;max-width:400px;gap:8px}
+}
+@media(max-width:520px){
+  .suggest{display:none}
+  .language button{padding-inline:10px}
+  .number{font-size:9px;left:17px;top:14px}
+  .number::after{display:none}
+  .art svg{margin-block:9px 5px;transform:scale(1.13)}
+  .name{font-size:29px}
+  .descriptor{font-size:13px}
+  .tags{margin:11px 0 10px;gap:6px}
+  .tags span{font-size:12px;padding:2px 8px}
+  .tool p{margin-bottom:18px}
+  .action{width:100%;gap:12px}
+  .socials a{gap:5px;font-size:12px}
+}
+@media(max-width:445px){
+  .tool h2{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:390px){
+  .identity b{font-size:19px}
+  .identity strong{font-size:16px}
+  .identity{gap:5px}
+  .language button{padding-inline:7px;font-size:12px}
+  .promise::before,.promise::after{display:none}
+  .request{padding:18px}
+  .contact{font-size:13px;gap:5px}
+  .external{display:none}
+  .socials .platform{width:14px;height:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.tool:hover{transform:none}.tool:hover .art svg{transform:none}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="arrow" d="M4 12h16m-7-7 7 7-7 7"/>
+    <path id="external" d="M5 19 19 5M6 5h13v13"/>
+    <path id="github" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.88 10.88 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.66.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+    <path id="x" fill-rule="evenodd" d="M2 2h6.3l5.03 6.9L19.3 2h2.17l-7.13 8.24L22.9 22h-6.27l-5.5-7.55L4.57 22H2.4l7.71-8.9L2 2Zm3.16 1.56 12.25 16.88h2.31L7.48 3.56Z"/>
+    <path id="spark" d="M0-20C1.6-6 5-2 19 0 5 2 1.6 6 0 20-1.6 6-5 2-19 0-5-2-1.6-6 0-20Z"/>
+    <linearGradient id="gold" x1=".1" x2=".8" y2="1">
+      <stop stop-color="#fff1cc"/><stop offset=".44" stop-color="#fcd08a"/><stop offset="1" stop-color="#bb7425"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".87" y2=".52">
+      <stop stop-color="#8c5d21"/><stop offset=".14" stop-color="#ffeba6"/><stop offset=".39" stop-color="#b87c3b"/>
+      <stop offset=".63" stop-color="#ffe3a4"/><stop offset=".76" stop-color="#e5a458"/><stop offset="1" stop-color="#9c6526"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#ffe4a0" stop-opacity=".84"/><stop offset=".18" stop-color="#f2a643" stop-opacity=".46"/>
+      <stop offset=".53" stop-color="#ed9629" stop-opacity=".16"/><stop offset="1" stop-color="#cd771c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ember"><circle r="15" fill="url(#aura)"/><circle r="2.2" fill="#ffefbe"/></g>
+    <g id="glint"><circle r="24" fill="url(#aura)"/><use href="#spark" fill="#fff3cd" transform="scale(.83 .63)"/></g>
+  </defs>
+</svg>
+<header>
+  <div class="wrap top">
+    <div class="identity">
+      <svg viewBox="0 0 42 44" aria-hidden="true">
+        <path fill="url(#gold)" d="M21 0 27 15 42 22 27 28 21 44 15 28 0 22 15 15Z"/>
+        <path fill="#ffe5aa" d="M21 0v22L0 22l15-7Z"/>
+        <path fill="#b8742f" d="M21 22v22l6-16 15-6Z"/>
+        <path fill="#251d14" d="m21 10 2.9 9L32 22l-8.1 3L21 34l-2.9-9L10 22l8.1-3Z"/>
+        <use href="#spark" transform="translate(35 7) scale(.27)" fill="#ffe3a0"/>
+      </svg>
+      <strong lang="zh-CN">光铸</strong><b lang="en">LightForge</b>
+      <span class="byline" data-en="Free Micro-Tools for Builders &amp; Learners">免费极简 AI 工具站</span>
+    </div>
+    <div class="row nav">
+      <a class="row suggest" href="#request">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18H6l-3 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H8Zm0-7h8m-4-4v8"/></svg>
+        <span data-en="Suggest a tool">提个需求</span>
+      </a>
+      <div class="language" role="group" aria-label="中文 / English">
+        <button type="button" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <svg class="light" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="filament">
+          <stop stop-color="#c88227"/><stop offset=".28" stop-color="#ffdb91"/><stop offset=".6" stop-color="#e7a856" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#b77b31" stop-opacity="0"/>
+        </linearGradient>
+        <g id="ribbon">
+          <ellipse cx="126" cy="161" rx="360" ry="136" fill="url(#aura)" opacity=".24"/>
+          <g id="threads" fill="none" stroke="url(#filament)"></g>
+          <path d="M-20 101C150 98 173 247 544 161" fill="none" stroke="url(#filament)" opacity=".88"/>
+          <use href="#glint" transform="translate(134 145) scale(.66)"/>
+          <use href="#ember" transform="translate(302 182) scale(.8)"/>
+          <use href="#ember" transform="translate(211 93) scale(.53)"/>
+        </g>
+      </defs>
+      <use href="#ribbon"/>
+      <use href="#ribbon" transform="translate(1440 294) scale(-1 -1)"/>
+      <g id="cinders" fill="#ffd68c"></g>
+    </svg>
+    <h1><span data-en="Tiny tools for ">把复杂</span><em data-en="real daily friction.">变顺手</em><span class="separator" data-en=" "> · </span><span class="promise" data-en="Zero login, zero bloat.">零登录、零广告的极简提效小工具</span></h1>
+    <p><span data-en="Built by LightForge with AI">由光铸 LightForge 与 AI 共创</span><span class="separator"> · </span><span data-en="Ready to use. Your data stays on this device.">打开即用，数据只留在你的设备本地</span></p>
+  </div>
+  <div class="wrap tools">
+    <a class="tool" href="./context-card.html" aria-labelledby="context-name context-action">
+      <span class="number" aria-hidden="true">TOOL 01</span>
+      <div class="art">
+        <svg viewBox="0 0 548 218" aria-hidden="true">
+          <defs>
+            <linearGradient id="graphite" x1=".05" y1="0" x2=".92" y2=".68">
+              <stop stop-color="#585047"/><stop offset=".19" stop-color="#2b2929"/><stop offset=".65" stop-color="#121215"/><stop offset="1" stop-color="#3b3125"/>
+            </linearGradient>
+            <linearGradient id="foil" x2=".84" y2="1">
+              <stop stop-color="#fff0bc"/><stop offset=".21" stop-color="#ffd98c"/><stop offset=".52" stop-color="#d99949"/>
+              <stop offset=".69" stop-color="#f0b869"/><stop offset=".9" stop-color="#ffe2a1"/><stop offset="1" stop-color="#d69545"/>
+            </linearGradient>
+            <linearGradient id="stream">
+              <stop stop-color="#d18728" stop-opacity="0"/><stop offset=".23" stop-color="#f5af4f"/>
+              <stop offset=".57" stop-color="#ffe7a9"/><stop offset=".8" stop-color="#edac5e"/><stop offset="1" stop-color="#d18728" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="etch" width="3.5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(39)">
+              <path d="M0 0v4" stroke="#ffe2a7" stroke-width=".7"/>
+            </pattern>
+            <rect id="plate" x="-91" y="-56" width="182" height="112" rx="13"/>
+            <g id="sheet">
+              <use href="#plate" y="3" fill="#171510" stroke="url(#rim)"/>
+              <use href="#plate" fill="url(#graphite)" stroke="url(#rim)" stroke-width="1.6"/>
+              <use href="#plate" fill="url(#etch)" opacity=".28"/>
+              <rect x="-85" y="-50" width="170" height="100" rx="9" fill="none" stroke="#fdd18d" stroke-opacity=".25"/>
+              <circle cx="-70" cy="-36" r="3" fill="#fbd79a"/>
+              <path d="M-60-36h38M-71-21h110M-71-10h68M-71 1h90" stroke="#ddbf91" stroke-linecap="round" opacity=".42" stroke-width="2.4"/>
+            </g>
+          </defs>
+          <ellipse cx="279" cy="113" rx="234" ry="120" fill="url(#aura)" opacity=".54"/>
+          <g fill="none" stroke="url(#stream)" stroke-width=".8">
+            <path d="M0 156C113 161 159 69 274 90S450 124 548 22" opacity=".65"/>
+            <path d="M0 98Q154 164 255 109T548 63" opacity=".53" stroke-dasharray="2 5"/>
+            <path d="M0 132C93 189 144 87 246 101S417 192 550 65" opacity=".46"/>
+            <path d="M0 187C90 133 147 192 258 99S455 160 550 116" opacity=".34"/>
+            <path d="M69 194C213 125 284 180 475 111" opacity=".35" stroke-dasharray="1 6"/>
+          </g>
+          <g class="dust" fill="#ffd188"></g>
+          <use href="#ember" transform="translate(97 133) scale(.74)"/>
+          <use href="#ember" transform="translate(456 91) scale(.77)"/>
+          <use href="#glint" transform="translate(432 139) scale(.64)"/>
+          <g transform="translate(224 94) rotate(-16) skewX(8)">
+            <use href="#sheet"/>
+          </g>
+          <g transform="translate(268 106) rotate(-13) skewX(8)">
+            <use href="#sheet"/>
+          </g>
+          <g transform="translate(310 124) rotate(-10) skewX(8)">
+            <use href="#plate" y="4" fill="#583417" stroke="url(#rim)"/>
+            <use href="#plate" y="2" fill="#af6e30" stroke="#ffe8b4" stroke-width=".6"/>
+            <use href="#plate" fill="url(#foil)" stroke="#fff1c1" stroke-width="1.5"/>
+            <use href="#plate" fill="url(#etch)" opacity=".54"/>
+            <rect x="-85" y="-50" width="170" height="100" rx="9" fill="none" stroke="#925e28" stroke-opacity=".58"/>
+            <g fill="#432914">
+              <use href="#spark" transform="translate(-48 0) scale(1.18)"/>
+              <use href="#spark" transform="translate(-32 -18) scale(.32)"/>
+            </g>
+            <g fill="none" stroke="#4f3218" stroke-linecap="round">
+              <path d="M-11-15h65" stroke-width="5.5"/>
+              <path d="M-11 0h78M-11 14h48" stroke-width="3.7" opacity=".73"/>
+            </g>
+            <use href="#glint" transform="translate(74 -56) scale(1.34)"/>
+            <use href="#glint" transform="translate(-63 56) scale(.68)"/>
+          </g>
+          <use href="#glint" transform="translate(155 55) scale(.72)"/>
+        </svg>
+      </div>
+      <h2 id="context-name"><span class="name" lang="en">ContextCard</span><span class="descriptor" data-en="A 30-second AI handoff">换 AI 不失忆 · 30 秒交接卡</span></h2>
+      <div class="tags">
+        <span data-en="Lost context">切换 AI 丢上下文</span><span data-en="Repeating the brief">反复交代背景</span>
+      </div>
+      <p data-en="Turn your goals, ground rules and progress into a brief in English or Chinese. Copy it in one click and pick up in ChatGPT, Claude, Codex or Gemini.">填入目标、规则和进度，自动打包成中文或英文交接卡。一键复制，换到 ChatGPT、Claude、Codex 或 Gemini 接着做。</p>
+      <span class="action" id="context-action">
+        <span data-en="Make a handoff card">制作交接卡</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+      </span>
+    </a>
+    <a class="tool" href="./wordweb.html" aria-labelledby="word-name word-action">
+      <span class="number" aria-hidden="true">TOOL 02</span>
+      <div class="art">
+        <svg viewBox="0 0 548 218" aria-hidden="true">
+          <defs>
+            <radialGradient id="sun" cx=".33" cy=".2" r=".85">
+              <stop stop-color="#fff3ca"/><stop offset=".54" stop-color="#ffd88c"/><stop offset=".88" stop-color="#edb665"/><stop offset="1" stop-color="#ca853b"/>
+            </radialGradient>
+            <radialGradient id="node" cx=".28" cy=".14" r=".95">
+              <stop stop-color="#484035"/><stop offset=".6" stop-color="#24211e"/><stop offset="1" stop-color="#131315"/>
+            </radialGradient>
+            <g id="orbit">
+              <ellipse rx="187" ry="58" stroke="url(#rim)" opacity=".54"/>
+              <ellipse rx="221" ry="70" stroke="#dba04c" opacity=".38" stroke-dasharray="1 5"/>
+            </g>
+          </defs>
+          <ellipse cx="274" cy="110" rx="225" ry="116" fill="url(#aura)" opacity=".55"/>
+          <g transform="translate(274 110)" fill="none" stroke-width=".75">
+            <use href="#orbit" transform="rotate(-12)"/>
+            <use href="#orbit" transform="rotate(14)" opacity=".69"/>
+            <ellipse rx="148" ry="90" transform="rotate(-8)" stroke="#efb35d" stroke-dasharray="2 6" opacity=".47"/>
+            <ellipse rx="113" ry="74" stroke="#d3a668" opacity=".35"/>
+            <ellipse rx="260" ry="93" stroke="#eda54c" opacity=".17"/>
+          </g>
+          <g class="dust" fill="#ffd188"></g>
+          <g stroke="url(#rim)" fill="none" stroke-width="1.3">
+            <path d="M138 75Q216 66 274 110T410 148"/>
+            <path d="M165 163Q256 148 274 110T379 56"/>
+          </g>
+          <g fill="#ffe3b2" font-family="Georgia,serif" font-size="17" text-anchor="middle">
+            <g transform="translate(138 75)">
+              <circle r="29" fill="url(#node)" stroke="url(#rim)"/>
+              <text y="5">bus</text>
+            </g>
+            <g transform="translate(379 56)">
+              <circle r="31" fill="url(#node)" stroke="url(#rim)"/>
+              <text y="5">river</text>
+            </g>
+            <g transform="translate(165 163)">
+              <circle r="36" fill="url(#node)" stroke="url(#rim)"/>
+              <text y="5" font-size="15">machine</text>
+            </g>
+            <g transform="translate(410 148)">
+              <circle r="37" fill="url(#node)" stroke="url(#rim)"/>
+              <text y="5" font-size="15">business</text>
+            </g>
+            <g transform="translate(274 110)">
+              <circle r="97" fill="url(#aura)"/>
+              <circle r="58" fill="none" stroke="#ffd278" stroke-dasharray="1 4" opacity=".75"/>
+              <circle r="51" fill="none" stroke="url(#rim)"/>
+              <circle r="45" fill="url(#sun)" stroke="#ffe9b3" stroke-width="1.6"/>
+              <circle r="40" stroke="#ae7128" stroke-opacity=".55" fill="none"/>
+              <text y="10" font-size="35" fill="#32200f" font-style="italic">run</text>
+            </g>
+          </g>
+          <use href="#glint" transform="translate(241 79) scale(.91)"/>
+          <use href="#glint" transform="translate(358 166) scale(.63)"/>
+          <use href="#ember" transform="translate(197 78)"/>
+          <use href="#ember" transform="translate(327 67) scale(.85)"/>
+          <use href="#ember" transform="translate(352 146)"/>
+          <use href="#ember" transform="translate(212 150) scale(.77)"/>
+          <use href="#ember" transform="translate(92 116) scale(.72)"/>
+          <use href="#ember" transform="translate(451 85) scale(.9)"/>
+        </svg>
+      </div>
+      <h2 id="word-name"><span class="name" lang="en">WordWeb</span><span class="descriptor" data-en="A visual English word map">单词场景杠杆网</span></h2>
+      <div class="tags">
+        <span data-en="Words that won’t stick">单词背了就忘</span><span data-en="Long sentences feel tiring">一读长句就犯困</span>
+      </div>
+      <p data-en="See how a bus and a river both “run.” Tap the word map for English definitions and US audio. Say your own line in 60 seconds and save it as a card.">公交车和河流，为什么都能用 run？点开词网，看画面和英文释义，听美音。用 60 秒说出自己的句子，生成开口战果卡。</p>
+      <span class="action" id="word-action">
+        <span data-en="Explore the word map">点亮词网</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+      </span>
+    </a>
+  </div>
+  <section class="wrap request" id="request" aria-labelledby="request-heading">
+    <div class="row invite">
+      <svg class="bubble" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M29 8H16A11 11 0 0 0 5 19v7c0 5 3 8 7 10v7l10-6h8c7 0 12-5 12-11v-6" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+        <use href="#spark" fill="url(#gold)" transform="translate(37 10) scale(.52)"/>
+        <path d="M16 21h12m-12 6h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h2 id="request-heading" data-en="Got a daily friction worth solving?">你最近被什么小事卡住了？</h2>
+        <p><span data-en="Tell us what slows you down. We’ll turn selected recurring problems into free tools within ">说说你遇到的麻烦。选中的高频痛点，</span><strong data-en="48 hours">48 小时</strong><span data-en=".">内做成免费小工具上线。</span></p>
+      </div>
+    </div>
+    <div class="contacts">
+      <a class="contact" href="https://github.com/santellanlaroccoae112-sudo/lightforge-tools/issues/new" target="_blank" rel="noopener noreferrer">
+        <svg class="platform" viewBox="0 0 24 24" aria-hidden="true"><use href="#github"/></svg>
+        <span data-en="GitHub Issues">GitHub 提交</span>
+        <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <a class="contact" href="https://x.com/chinese_local" target="_blank" rel="noopener noreferrer">
+        <svg class="platform" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg>
+        <span data-en="Share on X">在 X 上聊聊</span>
+        <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span data-en="© 2026 LightForge · Built with AI">© 2026 光铸 LightForge · 与 AI 共创</span>
+  <div class="socials">
+    <a href="https://x.com/chinese_local" title="@chinese_local" target="_blank" rel="noopener noreferrer">
+      <svg class="platform" viewBox="0 0 24 24" aria-hidden="true"><use href="#x"/></svg>X
+    </a>
+    <a href="https://www.youtube.com/@chineselikealocal" title="@chineselikealocal" target="_blank" rel="noopener noreferrer">
+      <svg class="platform" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3.7c-1.9 0-7.4 0-9.1.5A3.2 3.2 0 0 0 .7 6.5C.2 8.2.2 12 .2 12s0 3.8.5 5.5a3.2 3.2 0 0 0 2.2 2.3c1.7.5 7.2.5 9.1.5s7.4 0 9.1-.5a3.2 3.2 0 0 0 2.2-2.3c.5-1.7.5-5.5.5-5.5s0-3.8-.5-5.5a3.2 3.2 0 0 0-2.2-2.3c-1.7-.5-7.2-.5-9.1-.5ZM9.6 8.4l6.3 3.6-6.3 3.6Z"/></svg>YouTube
+    </a>
+    <a href="https://www.tiktok.com/@chineselikealocal" title="@chineselikealocal" target="_blank" rel="noopener noreferrer">
+      <svg class="platform" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1h4a5.5 5.5 0 0 0 5.5 5.5v4a9.5 9.5 0 0 1-5.5-1.8v7.1A7.2 7.2 0 1 1 10 8.6v4a3.2 3.2 0 1 0 3 3.2Z"/></svg>TikTok
+    </a>
+    <a href="https://github.com/santellanlaroccoae112-sudo/lightforge-tools" target="_blank" rel="noopener noreferrer">
+      <svg class="platform" viewBox="0 0 24 24" aria-hidden="true"><use href="#github"/></svg>GitHub
+    </a>
+  </div>
+</footer>
+<script>
+'use strict';
+const key = 'lightforge.portal.language';
+const copy = [...document.querySelectorAll('[data-en]')].map(el => ({el, zh:el.textContent, en:el.dataset.en}));
+const buttons = document.querySelectorAll('.language button');
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  for (const item of copy) item.el.textContent = lang === 'en' ? item.en : item.zh;
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.lang === lang));
+}
+let preferred;
+try { preferred = localStorage.getItem(key); } catch {}
+setLanguage(['zh-CN','en'].includes(preferred) ? preferred : (/^zh\b/i.test(navigator.language) ? 'zh-CN' : 'en'));
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    setLanguage(button.lang);
+    try { localStorage.setItem(key, button.lang); } catch {}
+  });
+}
+
+// 用固定的曲线与光点绘制金丝，避免刷新时图案跳动。
+function draw(parent, name, attributes) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  parent.append(node);
+}
+const threads = document.getElementById('threads');
+for (let i = 0; i < 38; i++) {
+  const t = i / 37;
+  draw(threads, 'path', {
+    d: `M-15 ${56+t*152} C${138+t*20} ${104-t*76} ${155+t*129} ${315-t*164} 542 ${138+t*66}`,
+    'stroke-width': i % 9 ? .65 : 1.2,
+    opacity: .12 + .5 * t ** 3
+  });
+}
+let seed = 71;
+function random() {
+  seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+for (const field of document.querySelectorAll('#cinders, .dust')) {
+  const hero = field.id === 'cinders';
+  for (let i = 0; i < (hero ? 220 : 90); i++) {
+    const x = hero ? random() * 470 : random() * 548;
+    draw(field, 'circle', {
+      cx: hero && i % 2 ? 1440 - x : x, cy: 15 + random() * (hero ? 250 : 188),
+      r: .3 + random() ** 4 * 1.1, opacity: .12 + random() ** 2 * .65
+    });
+  }
+}
+</script>
+</body>
+</html>
